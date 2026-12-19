@@ -1,502 +1,225 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RCAAHH</title>
-<style>
-  *{box-sizing:border-box}
-  body{font-family:system-ui,-apple-system,sans-serif;background:#0f172a;color:#f8fafc;margin:0;padding:16px}
-  .box{max-width:860px;margin:auto;background:#1e293b;padding:20px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
-  h2{margin:0 0 8px 0;color:#38bdf8;font-size:1.35rem;letter-spacing:1px}
-  p{margin:0 0 14px 0;color:#cbd5e1;font-size:.88rem}
-  label{display:block;font-size:.88rem;color:#e2e8f0;margin-bottom:5px}
-  input,textarea{width:100%;background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:8px;padding:10px;font-family:monospace;margin-bottom:12px;outline:none;overflow-wrap:anywhere}
-  input:focus,textarea:focus{border-color:#38bdf8}
-  textarea{min-height:110px;resize:vertical}
-  #outBox{background:#090d16;user-select:all}
-  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end;margin-bottom:12px}
-  .key-wrap{flex:1 1 260px}
-  .rounds-wrap{flex:0 0 140px}
-  button{background:#2563eb;color:#fff;border:0;border-radius:8px;padding:10px 14px;cursor:pointer;font-weight:700}
-  button:hover:not(:disabled){opacity:.9}
-  button:disabled{opacity:.5;cursor:not-allowed}
-  button.sec{background:#334155}
-  button.copy{background:#059669}
-  button.dl{background:#7c3aed}
-  .status{min-height:22px;font-size:.9rem;color:#34d399;margin-top:6px;font-weight:600;overflow-wrap:anywhere}
-  .status.err{color:#f87171}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RSTXCAAHH bt8440</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header h1 { margin: 0 0 8px; color: var(--accent); font-size: 1.8rem; }
+    .badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--accent);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin: 2px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+    textarea, input[type="text"] {
+      width: 100%;
+      background: #0b1220;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+    textarea:focus, input:focus { outline: none; border-color: var(--accent); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 18px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: opacity 0.2s;
+    }
+    button:hover { opacity: 0.9; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #0b1220; }
+    .btn-success { background: var(--success); color: #0b1220; }
+    .btn-secondary { background: #334155; color: var(--text); }
+    .status {
+      margin-top: 12px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      display: none;
+    }
+    .status.ok { display: block; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid #166534; }
+    .status.err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid #991b1b; }
+    .status.info { display: block; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid #075985; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    th, td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); }
+    .total-row td { font-weight: bold; color: var(--accent); border-top: 2px solid var(--border); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; text-align: left; }
+  </style>
 </head>
 <body>
-<div class="box">
-  <h2>RCAAHH</h2>
-  <p>شفرة الطبقات الست المتسلسلة: <strong>R</strong> (الهجين العكسي RHC) → <strong>C</strong> (ChaCha20) → <strong>A</strong> (AES-256-CTR) → <strong>A</strong> (AES-256-GCM) → <strong>H</strong> (HMAC-SHA-512) → <strong>H</strong> (HMAC-SHA-256).</p>
+  <div class="container">
+    <div class="header">
+      <h1>نظام التشفير المتسلسل RSTXCAAHH v3</h1>
+      <div>
+        <span class="badge">8448 بت (1056 بايت)</span>
+        <span class="badge">1,000,000 جولة PBKDF2-SHA512</span>
+        <span class="badge">8 طبقات + نظامَي HH</span>
+      </div>
+    </div>
 
-  <div class="row">
-    <div class="key-wrap">
-      <label for="secretKeyInput">المفتاح الخاص (يُتلف تلقائياً بعد فك التشفير)</label>
-      <input id="secretKeyInput" type="text" placeholder="أدخل مفتاحاً أو ولّد مفتاحاً عشوائياً">
+    <div class="card">
+      <label for="secretKey">المفتاح السري (Password / Hex Key):</label>
+      <div class="row" style="margin-top:0;">
+        <input type="text" id="secretKey" class="mono" style="flex:1;" placeholder="اكتب مفتاحاً قوياً أو اضغط توليد مفتاح عشوائي..." />
+        <button class="btn-secondary" onclick="genKey()">توليد مفتاح عشوائي</button>
+      </div>
     </div>
-    <div class="rounds-wrap">
-      <label for="roundsInput">جولات PBKDF2</label>
-      <input id="roundsInput" type="number" value="120000" min="1000" step="1000">
+
+    <div class="card">
+      <label for="inputText">النص الأصلي (للتشفير) أو حزمة الـ Hex (لفك التشفير):</label>
+      <textarea id="inputText" rows="5" placeholder="اكتب رسالتك هنا للتشفير، أو الصق الحزمة المشفرة هنا لفك التشفير..."></textarea>
+      <div class="row">
+        <button class="btn-primary" id="btnEnc" onclick="doEncrypt()">تشفير (Encrypt)</button>
+        <button class="btn-success" id="btnDec" onclick="doDecrypt()">فك التشفير (Decrypt)</button>
+        <button class="btn-secondary" onclick="swapTexts()">نقل النتيجة للإدخال</button>
+      </div>
+      <div id="statusBox" class="status"></div>
     </div>
-    <div style="flex:0 0 auto;margin-bottom:12px">
-      <button class="sec" type="button" id="genKeyBtn">مفتاح جديد</button>
+
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <label for="outputText" style="margin:0;">النتيجة:</label>
+        <button class="btn-secondary" style="padding:6px 12px; font-size:0.85rem;" onclick="copyOut()">نسخ النتيجة</button>
+      </div>
+      <textarea id="outputText" rows="5" class="mono" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
+    </div>
+
+    <div class="card" id="timingsCard" style="display:none;">
+      <label>عداد الوقت بالملي ثانية (ms) لكل طبقة:</label>
+      <table>
+        <thead>
+          <tr><th>الطبقة / العملية</th><th>الوقت (ms)</th></tr>
+        </thead>
+        <tbody id="timingsBody"></tbody>
+      </table>
     </div>
   </div>
 
-  <label for="fileInput">ملف .txt أو .md (اختياري)</label>
-  <input id="fileInput" type="file" accept=".txt,.md,text/plain,text/markdown">
-  <div id="fileStatus" style="font-size:.82rem;color:#94a3b8;margin-top:-6px;margin-bottom:12px">لم يتم اختيار ملف.</div>
+  <script src="rstxcaahh.js"></script>
+  <script>
+    function setStatus(msg, type = "info") {
+      const box = document.getElementById("statusBox");
+      box.className = "status " + type;
+      box.textContent = msg;
+    }
 
-  <label for="inBox">النص الأصلي أو النص المشفر</label>
-  <textarea id="inBox" placeholder="اكتب النص هنا أو اختر ملف .txt أو .md..."></textarea>
+    function setBusy(busy) {
+      document.getElementById("btnEnc").disabled = busy;
+      document.getElementById("btnDec").disabled = busy;
+    }
 
-  <div class="row">
-    <button type="button" id="encBtn">تشفير</button>
-    <button class="sec" type="button" id="decBtn">فك التشفير</button>
-    <button class="copy" type="button" id="copyBtn">نسخ النتيجة</button>
-    <button class="dl" type="button" id="dlTxtBtn">تحميل RCAAHH.txt</button>
-    <button class="dl" type="button" id="dlMdBtn">تحميل RCAAHH.md</button>
-  </div>
+    function genKey() {
+      document.getElementById("secretKey").value = RSTXCAAHH.generateRandomKey(64);
+      setStatus("تم توليد مفتاح عشوائي قوي (512 بت).", "ok");
+    }
 
-  <label for="outBox">النتيجة</label>
-  <textarea id="outBox" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
-  <div id="msgBox" class="status"></div>
-</div>
+    function swapTexts() {
+      const out = document.getElementById("outputText").value;
+      if (!out) return;
+      document.getElementById("inputText").value = out;
+      document.getElementById("outputText").value = "";
+    }
 
-<script>
-// =========================================================================
-// RCAAHH — الثوابت وإدارة المفاتيح المستهلكة (Burn-After-Decrypt)
-// R: Reverse Hybrid Cipher (RHC) | C: ChaCha20 | A: AES-256-CTR | A: AES-256-GCM
-// H: HMAC-SHA-512 | H: HMAC-SHA-256
-// =========================================================================
-const TOTAL_IDEAS = 411;
-const EULER_E = "271828182845904523536028747135266249775724709369995957496696762772407663035354759457138217852516642742746639193200305992181741359662904357290033429526059563073813232862794349076323382988075319525101901";
-const INV_E   = "036787944117144232159552377016146086744581113103176783450783680169746149574489980335714727434591964374662732527684399520824697579279013197848701843238929640180904250085686277703030187250861047448305195";
+    async function copyOut() {
+      const out = document.getElementById("outputText").value;
+      if (!out) return;
+      await navigator.clipboard.writeText(out);
+      setStatus("تم نسخ النتيجة إلى الحافظة.", "ok");
+    }
 
-const burnedKeys = new Set(); // قائمة المفاتيح التي تم إتلافها بعد فك التشفير
-const utf8Enc = new TextEncoder();
-const utf8Dec = new TextDecoder("utf-8", { fatal: true });
-
-function toHex(u8) {
-  let s = "";
-  for (let i = 0; i < u8.length; i++) s += u8[i].toString(16).padStart(2, "0");
-  return s;
-}
-
-function fromHex(hex) {
-  const clean = String(hex || "").trim();
-  if (!clean || clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) {
-    throw new Error("النص المدخل ليس بصيغة تشفير صالحة");
-  }
-  const out = new Uint8Array(clean.length / 2);
-  for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
-  return out;
-}
-
-function concatU8(...list) {
-  let len = 0;
-  for (const item of list) len += item.length;
-  const out = new Uint8Array(len);
-  let pos = 0;
-  for (const item of list) { out.set(item, pos); pos += item.length; }
-  return out;
-}
-
-function timingSafeEqual(a, b) {
-  if (a.length !== b.length) return false;
-  let diff = 0;
-  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
-  return diff === 0;
-}
-
-const rotl8  = (v, n) => (((v << (n & 7)) | (v >>> (8 - (n & 7)))) & 0xff);
-const rotr8  = (v, n) => (((v >>> (n & 7)) | (v << (8 - (n & 7)))) & 0xff);
-const rev8   = (v) => { let x = v & 0xff, o = 0; for (let i = 0; i < 8; i++) { o = (o << 1) | (x & 1); x >>>= 1; } return o & 0xff; };
-const nib8   = (v) => (((v & 0x0f) << 4) | ((v & 0xf0) >>> 4)) & 0xff;
-const grayEnc8 = (v) => (v ^ (v >>> 1)) & 0xff;
-const grayDec8 = (g) => { let v = g & 0xff; v ^= v >>> 4; v ^= v >>> 2; v ^= v >>> 1; return v & 0xff; };
-const rotl32 = (v, n) => ((v << n) | (v >>> (32 - n))) >>> 0;
-
-function readLE32(u8, off) {
-  return (u8[off] | (u8[off + 1] << 8) | (u8[off + 2] << 16) | (u8[off + 3] << 24)) >>> 0;
-}
-function writeLE32(u8, off, val) {
-  u8[off] = val & 0xff; u8[off + 1] = (val >>> 8) & 0xff;
-  u8[off + 2] = (val >>> 16) & 0xff; u8[off + 3] = (val >>> 24) & 0xff;
-}
-
-// =========================================================================
-// اشتقاق المفاتيح المستقلة لجميع طبقات RCAAHH عبر PBKDF2 + SHA-512
-// =========================================================================
-async function deriveKeys(secretKey, salt32, iterations) {
-  const iter = Math.max(1000, parseInt(iterations, 10) || 120000);
-  const baseKey = await crypto.subtle.importKey("raw", utf8Enc.encode(secretKey), "PBKDF2", false, ["deriveBits"]);
-  const bits = await crypto.subtle.deriveBits(
-    { name: "PBKDF2", salt: salt32, iterations: iter, hash: "SHA-512" },
-    baseKey,
-    1280
-  );
-  const raw = new Uint8Array(bits);
-
-  // مفتاح 64 بايت مخصص لطبقة R (الهجين العكسي RHC)
-  const hSigner = await crypto.subtle.importKey("raw", raw.slice(128, 160), { name: "HMAC", hash: "SHA-512" }, false, ["sign"]);
-  const rhcKey64 = new Uint8Array(await crypto.subtle.sign("HMAC", hSigner, salt32));
-
-  return {
-    rhcKey64,                     // R: مفتاح شفرة الهجين العكسي (RHC)
-    chachaKey:  raw.slice(0, 32), // C: مفتاح ChaCha20
-    aesCtrKey:  raw.slice(32, 64),// A: مفتاح AES-256-CTR
-    aesGcmKey:  raw.slice(64, 96),// A: مفتاح AES-256-GCM
-    hmac512Key: raw.slice(96, 128)// H: مفتاح HMAC-SHA-512
-  };
-}
-
-// =========================================================================
-// [R] الطبقة 1: شفرة الهجين العكسي (RHC) — S-Box ديناميكي + Feistel + 411 خطوة
-// =========================================================================
-function buildDynamicSBox(key64, dataLen, secretWord) {
-  const sFwd = new Uint8Array(256);
-  const sInv = new Uint8Array(256);
-  for (let i = 0; i < 256; i++) sFwd[i] = i;
-
-  const wordBytes = utf8Enc.encode(secretWord);
-  let seed = (0x6a09e667 ^ (dataLen * 0x517cc1b7)) >>> 0;
-
-  for (let i = 0; i < 64; i++) {
-    const wb = wordBytes[i % wordBytes.length] || 0x5a;
-    const ed = EULER_E.charCodeAt(i % EULER_E.length) - 48;
-    const id = INV_E.charCodeAt(i % INV_E.length) - 48;
-    seed = Math.imul((seed ^ key64[i] ^ wb ^ (ed * 19 + id * 7)) >>> 0, 0x01000193) >>> 0;
-  }
-
-  for (let i = 255; i > 0; i--) {
-    const km = key64[i & 63];
-    const wb = wordBytes[i % wordBytes.length] || 0x3c;
-    const ed = EULER_E.charCodeAt(i % EULER_E.length) - 48;
-    seed = (Math.imul((seed ^ km ^ wb ^ ed) >>> 0, 0x2545f491) + i) >>> 0;
-    const j = seed % (i + 1);
-    const tmp = sFwd[i]; sFwd[i] = sFwd[j]; sFwd[j] = tmp;
-  }
-  for (let i = 0; i < 256; i++) sInv[sFwd[i]] = i;
-  return { sFwd, sInv };
-}
-
-function feistel4(buf, key64, iv16, rev) {
-  const out = new Uint8Array(buf);
-  const quads = Math.floor(out.length / 4);
-  for (let q = 0; q < quads; q++) {
-    const o = q * 4;
-    let b0 = out[o], b1 = out[o + 1], b2 = out[o + 2], b3 = out[o + 3];
-    if (!rev) {
-      for (let s = 0; s < 4; s++) {
-        const k = key64[(q + s) & 63], iv = iv16[(q + s) & 15];
-        const ed = EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48;
-        const nb0 = (b1 ^ (((b0 ^ k ^ ed) + iv) & 0xff)) & 0xff;
-        const nb2 = (b3 ^ (((b2 ^ iv) + k + ed) & 0xff)) & 0xff;
-        b1 = b2; b3 = b0; b0 = nb0; b2 = nb2;
+    function renderTimings(timings) {
+      const card = document.getElementById("timingsCard");
+      const body = document.getElementById("timingsBody");
+      body.innerHTML = "";
+      for (const [k, v] of Object.entries(timings)) {
+        const tr = document.createElement("tr");
+        if (k.startsWith("TOTAL_")) tr.className = "total-row";
+        tr.innerHTML = `<td>${k}</td><td class="mono">${v.toFixed(3)} ms</td>`;
+        body.appendChild(tr);
       }
-    } else {
-      for (let s = 3; s >= 0; s--) {
-        const k = key64[(q + s) & 63], iv = iv16[(q + s) & 15];
-        const ed = EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48;
-        const ob0 = b3, ob2 = b1;
-        const ob1 = (b0 ^ (((ob0 ^ k ^ ed) + iv) & 0xff)) & 0xff;
-        const ob3 = (b2 ^ (((ob2 ^ iv) + k + ed) & 0xff)) & 0xff;
-        b0 = ob0; b1 = ob1; b2 = ob2; b3 = ob3;
+      card.style.display = "block";
+    }
+
+    async function doEncrypt() {
+      const text = document.getElementById("inputText").value;
+      const key = document.getElementById("secretKey").value;
+      if (!text || !key) return setStatus("يرجى إدخال النص والمفتاح السري أولاً.", "err");
+      setBusy(true);
+      setStatus("جاري التشفير عبر 1,000,000 جولة... يرجى الانتظار.", "info");
+      try {
+        const res = await RSTXCAAHH.encrypt(text, key);
+        document.getElementById("outputText").value = res.hex;
+        renderTimings(res.timings);
+        setStatus(`تم التشفير بنجاح في ${res.timings.TOTAL_ENCRYPT_MS.toFixed(2)} ms.`, "ok");
+      } catch (e) {
+        setStatus("خطأ أثناء التشفير: " + e.message, "err");
+      } finally {
+        setBusy(false);
       }
     }
-    out[o] = b0; out[o + 1] = b1; out[o + 2] = b2; out[o + 3] = b3;
-  }
-  return out;
-}
 
-function ideas411(buf, key64, iv16, rounds, rev) {
-  const out = new Uint8Array(buf);
-  const n = out.length;
-  for (let step = 0; step < TOTAL_IDEAS; step++) {
-    const id = rev ? (TOTAL_IDEAS - step) : (step + 1);
-    const k = id - 1;
-    const ed  = EULER_E.charCodeAt((id * 3) % EULER_E.length) - 48;
-    const ied = INV_E.charCodeAt((id * 5) % INV_E.length) - 48;
-    const shift   = ((id * 7 + ed + 3) % 7) + 1;
-    const xorMask = ((id * 37 + ed * 19 + ied * 11) & 0xff) || 0x5a;
-    const addKey  = (id * 53 + ied * 23 + ed * 7) & 0xff;
-    const stride  = ((id + ed) % 4) + 2;
-    const ivb = iv16[(k + rounds) & 15];
-    const kmb = key64[(k + rounds) & 63];
-    const dynAdd = (addKey + kmb + ivb + (n & 0xff)) & 0xff;
-    const dynXor = (xorMask ^ ivb ^ (rounds & 0xff) ^ ((n >>> 8) & 0xff)) & 0xff;
-
-    for (let i = 0; i < n; i += stride) {
-      if (!rev) {
-        let v = ((out[i] + dynAdd + (i & 15)) & 0xff) ^ dynXor;
-        if (id % 5 === 0 && (i + k) % 5 === 0) v = grayEnc8(v);
-        if ((id + ied) % 3 === 0 && (i + rounds) % 3 === 0) v = nib8(v);
-        if ((id + ed) % 2 === 0 && (i + k + rounds) % 7 === 0) v = rev8(v);
-        out[i] = rotl8(v, shift + (i & 3));
-      } else {
-        let v = rotr8(out[i], shift + (i & 3));
-        if ((id + ed) % 2 === 0 && (i + k + rounds) % 7 === 0) v = rev8(v);
-        if ((id + ied) % 3 === 0 && (i + rounds) % 3 === 0) v = nib8(v);
-        if (id % 5 === 0 && (i + k) % 5 === 0) v = grayDec8(v);
-        out[i] = ((v ^ dynXor) - dynAdd - (i & 15)) & 0xff;
+    async function doDecrypt() {
+      const hex = document.getElementById("inputText").value;
+      const key = document.getElementById("secretKey").value;
+      if (!hex || !key) return setStatus("يرجى إدخال حزمة الـ Hex والمفتاح السري أولاً.", "err");
+      setBusy(true);
+      setStatus("جاري التحقق وفك التشفير عبر 1,000,000 جولة... يرجى الانتظار.", "info");
+      try {
+        const res = await RSTXCAAHH.decrypt(hex, key);
+        document.getElementById("outputText").value = res.text;
+        renderTimings(res.timings);
+        setStatus(`تم فك التشفير بنجاح في ${res.timings.TOTAL_DECRYPT_MS.toFixed(2)} ms.`, "ok");
+      } catch (e) {
+        setStatus("فشل فك التشفير: " + e.message, "err");
+      } finally {
+        setBusy(false);
       }
     }
-  }
-  return out;
-}
-
-function rhcLayer(bytes, key64, iv16, rounds, secretWord, rev) {
-  const { sFwd, sInv } = buildDynamicSBox(key64, bytes.length, secretWord);
-  if (!rev) {
-    let x = feistel4(bytes, key64, iv16, false);
-    for (let i = 0; i < x.length; i++) x[i] = sFwd[(x[i] ^ key64[i & 63] ^ iv16[i & 15]) & 0xff];
-    return ideas411(x, key64, iv16, rounds, false);
-  }
-  let x = ideas411(bytes, key64, iv16, rounds, true);
-  for (let i = 0; i < x.length; i++) x[i] = (sInv[x[i]] ^ key64[i & 63] ^ iv16[i & 15]) & 0xff;
-  return feistel4(x, key64, iv16, true);
-}
-
-// =========================================================================
-// [C] الطبقة 2: خوارزمية ChaCha20 اليدوية (20 جولة ARX)
-// =========================================================================
-function qr(s, a, b, c, d) {
-  s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 16);
-  s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 12);
-  s[a] = (s[a] + s[b]) >>> 0; s[d] = rotl32(s[d] ^ s[a], 8);
-  s[c] = (s[c] + s[d]) >>> 0; s[b] = rotl32(s[b] ^ s[c], 7);
-}
-
-function chacha20Block(key32, counter, nonce12) {
-  const init = new Uint32Array(16);
-  init[0] = 0x61707865; init[1] = 0x3320646e; init[2] = 0x79622d32; init[3] = 0x6b206574;
-  for (let i = 0; i < 8; i++) init[4 + i] = readLE32(key32, i * 4);
-  init[12] = counter >>> 0;
-  for (let i = 0; i < 3; i++) init[13 + i] = readLE32(nonce12, i * 4);
-
-  const work = new Uint32Array(init);
-  for (let r = 0; r < 10; r++) {
-    qr(work, 0, 4, 8, 12); qr(work, 1, 5, 9, 13); qr(work, 2, 6, 10, 14); qr(work, 3, 7, 11, 15);
-    qr(work, 0, 5, 10, 15); qr(work, 1, 6, 11, 12); qr(work, 2, 7, 8, 13); qr(work, 3, 4, 9, 14);
-  }
-  const block = new Uint8Array(64);
-  for (let i = 0; i < 16; i++) writeLE32(block, i * 4, (work[i] + init[i]) >>> 0);
-  return block;
-}
-
-function chacha20Xor(bytes, key32, nonce12) {
-  const out = new Uint8Array(bytes.length);
-  const blocks = Math.ceil(bytes.length / 64);
-  for (let b = 0; b < blocks; b++) {
-    const ks = chacha20Block(key32, (1 + b) >>> 0, nonce12);
-    const off = b * 64;
-    const len = Math.min(64, bytes.length - off);
-    for (let i = 0; i < len; i++) out[off + i] = bytes[off + i] ^ ks[i];
-  }
-  return out;
-}
-
-// =========================================================================
-// [A, A, H, H] الطبقات 3 و4 و5 و6 عبر Web Crypto API
-// =========================================================================
-async function aesCtr(op, rawKey32, ctr16, data) {
-  const k = await crypto.subtle.importKey("raw", rawKey32, "AES-CTR", false, [op]);
-  const r = op === "encrypt"
-    ? await crypto.subtle.encrypt({ name: "AES-CTR", counter: ctr16, length: 64 }, k, data)
-    : await crypto.subtle.decrypt({ name: "AES-CTR", counter: ctr16, length: 64 }, k, data);
-  return new Uint8Array(r);
-}
-
-async function aesGcm(op, rawKey32, iv12, data, aad) {
-  const k = await crypto.subtle.importKey("raw", rawKey32, "AES-GCM", false, [op]);
-  const r = op === "encrypt"
-    ? await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv12, additionalData: aad }, k, data)
-    : await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv12, additionalData: aad }, k, data);
-  return new Uint8Array(r);
-}
-
-async function hmacDigest(hashAlg, rawKey32, data) {
-  const k = await crypto.subtle.importKey("raw", rawKey32, { name: "HMAC", hash: hashAlg }, false, ["sign"]);
-  return new Uint8Array(await crypto.subtle.sign("HMAC", k, data));
-}
-
-// =========================================================================
-// تشفير وفك تشفير RCAAHH (إخراج Hex صافي بدون أي علامات أو أسماء)
-// =========================================================================
-async function encryptRCAAHH(plainText, secretKey, rounds) {
-  if (!secretKey) throw new Error("يرجى إدخال أو توليد مفتاح");
-  if (burnedKeys.has(secretKey)) throw new Error("هذا المفتاح تم إتلافه بعد استخدامه، يرجى توليد مفتاح جديد");
-
-  const r = Math.max(1000, parseInt(rounds, 10) || 120000);
-  const salt = crypto.getRandomValues(new Uint8Array(32));
-  const rhcIv = crypto.getRandomValues(new Uint8Array(16));
-  const chachaNonce = crypto.getRandomValues(new Uint8Array(12));
-  const ctrIv = crypto.getRandomValues(new Uint8Array(16));
-  const gcmIv = crypto.getRandomValues(new Uint8Array(12));
-
-  const keys = await deriveKeys(secretKey, salt, r);
-
-  // R -> C -> A -> A
-  let cur = rhcLayer(utf8Enc.encode(plainText), keys.rhcKey64, rhcIv, r, secretKey, false);
-  cur = chacha20Xor(cur, keys.chachaKey, chachaNonce);
-  cur = await aesCtr("encrypt", keys.aesCtrKey, ctrIv, cur);
-  cur = await aesGcm("encrypt", keys.aesGcmKey, gcmIv, cur, salt);
-
-  const unsigned = concatU8(salt, rhcIv, chachaNonce, ctrIv, gcmIv, cur);
-
-  // H -> H
-  const mac512 = await hmacDigest("SHA-512", keys.hmac512Key, unsigned);
-  const mac256 = await hmacDigest("SHA-256", keys.aesGcmKey, concatU8(unsigned, mac512));
-
-  return toHex(concatU8(unsigned, mac512, mac256));
-}
-
-async function decryptRCAAHH(hexPacket, secretKey, rounds) {
-  if (!secretKey) throw new Error("يرجى إدخال المفتاح المستخدم في التشفير");
-  if (burnedKeys.has(secretKey)) throw new Error("تم إتلاف هذا المفتاح مسبقاً ولا يمكن استخدامه مرة أخرى");
-
-  const full = fromHex(hexPacket);
-  if (full.length < 200) throw new Error("البيانات المشفرة قصيرة أو غير صالحة");
-
-  const mac256 = full.subarray(full.length - 32);
-  const mac512 = full.subarray(full.length - 96, full.length - 32);
-  const unsigned = full.subarray(0, full.length - 96);
-
-  const salt        = unsigned.subarray(0, 32);
-  const rhcIv       = unsigned.subarray(32, 48);
-  const chachaNonce = unsigned.subarray(48, 60);
-  const ctrIv       = unsigned.subarray(60, 76);
-  const gcmIv       = unsigned.subarray(76, 88);
-  const cipherBody  = unsigned.subarray(88);
-
-  const r = Math.max(1000, parseInt(rounds, 10) || 120000);
-  const keys = await deriveKeys(secretKey, salt, r);
-
-  // التحقق العكسي من H و H أولاً
-  const expectedMac512 = await hmacDigest("SHA-512", keys.hmac512Key, unsigned);
-  const expectedMac256 = await hmacDigest("SHA-256", keys.aesGcmKey, concatU8(unsigned, mac512));
-  if (!timingSafeEqual(expectedMac512, mac512) || !timingSafeEqual(expectedMac256, mac256)) {
-    throw new Error("فشل فك التشفير: المفتاح خاطئ أو عدد الجولات مختلف أو البيانات معدلة");
-  }
-
-  // الفك العكسي: A(GCM) -> A(CTR) -> C(ChaCha20) -> R(RHC)
-  let cur = await aesGcm("decrypt", keys.aesGcmKey, gcmIv, cipherBody, salt);
-  cur = await aesCtr("decrypt", keys.aesCtrKey, ctrIv, cur);
-  cur = chacha20Xor(cur, keys.chachaKey, chachaNonce);
-  cur = rhcLayer(cur, keys.rhcKey64, rhcIv, r, secretKey, true);
-
-  return utf8Dec.decode(cur);
-}
-
-// =========================================================================
-// ربط الواجهة والأزرار وملفات .txt و .md
-// =========================================================================
-const keyInputEl = document.getElementById("secretKeyInput");
-const roundsInputEl = document.getElementById("roundsInput");
-const fileInputEl = document.getElementById("fileInput");
-const fileStatusEl = document.getElementById("fileStatus");
-const inBoxEl = document.getElementById("inBox");
-const outBoxEl = document.getElementById("outBox");
-const msgBoxEl = document.getElementById("msgBox");
-
-function setMsg(text, isErr = false) {
-  msgBoxEl.textContent = text;
-  msgBoxEl.className = isErr ? "status err" : "status";
-}
-
-function setRandomKey() {
-  keyInputEl.value = toHex(crypto.getRandomValues(new Uint8Array(24)));
-}
-
-fileInputEl.addEventListener("change", (e) => {
-  const f = e.target.files && e.target.files[0];
-  if (!f) { fileStatusEl.textContent = "لم يتم اختيار ملف."; return; }
-  const lower = f.name.toLowerCase();
-  if (!lower.endsWith(".txt") && !lower.endsWith(".md")) {
-    fileInputEl.value = "";
-    fileStatusEl.textContent = "لم يتم اختيار ملف.";
-    setMsg("يُسمح فقط بملفات .txt أو .md", true);
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    inBoxEl.value = String(reader.result || "");
-    fileStatusEl.textContent = `تم استخراج النص من: ${f.name}`;
-    setMsg("تم استخراج نص الملف بنجاح.");
-  };
-  reader.onerror = () => setMsg("تعذر قراءة الملف", true);
-  reader.readAsText(f, "utf-8");
-});
-
-document.getElementById("genKeyBtn").addEventListener("click", () => {
-  setRandomKey();
-  setMsg("تم توليد مفتاح عشوائي جديد.");
-});
-
-document.getElementById("encBtn").addEventListener("click", async () => {
-  try {
-    setMsg("جاري التشفير عبر طبقات RCAAHH...");
-    outBoxEl.value = await encryptRCAAHH(inBoxEl.value, keyInputEl.value.trim(), roundsInputEl.value);
-    setMsg("تم التشفير بنجاح بـ RCAAHH.");
-  } catch (err) {
-    outBoxEl.value = "";
-    setMsg(err.message, true);
-  }
-});
-
-document.getElementById("decBtn").addEventListener("click", async () => {
-  const usedKey = keyInputEl.value.trim();
-  try {
-    setMsg("جاري التحقق وفك طبقات RCAAHH...");
-    outBoxEl.value = await decryptRCAAHH(inBoxEl.value.trim(), usedKey, roundsInputEl.value);
-
-    // إتلاف المفتاح بعد الاستخدام الواحد
-    burnedKeys.add(usedKey);
-    keyInputEl.value = "";
-    setMsg("تم فك التشفير بنجاح! وتم إتلاف المفتاح المستخدم تلقائياً — اضغط «مفتاح جديد» للعمليات القادمة.");
-  } catch (err) {
-    outBoxEl.value = "";
-    setMsg(err.message, true);
-  }
-});
-
-document.getElementById("copyBtn").addEventListener("click", async () => {
-  if (!outBoxEl.value) { setMsg("لا توجد نتيجة لنسخها.", true); return; }
-  try {
-    await navigator.clipboard.writeText(outBoxEl.value);
-    setMsg("تم نسخ النتيجة.");
-  } catch (_) {
-    outBoxEl.select();
-    document.execCommand("copy");
-    setMsg("تم تحديد ونسخ النتيجة.");
-  }
-});
-
-function downloadOut(ext) {
-  if (!outBoxEl.value) { setMsg("لا توجد نتيجة لتحميلها.", true); return; }
-  const mime = ext === "md" ? "text/markdown;charset=utf-8" : "text/plain;charset=utf-8";
-  const blob = new Blob([outBoxEl.value], { type: mime });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = `RCAAHH.${ext}`;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-  setMsg(`تم تحميل الملف RCAAHH.${ext}`);
-}
-
-document.getElementById("dlTxtBtn").addEventListener("click", () => downloadOut("txt"));
-document.getElementById("dlMdBtn").addEventListener("click", () => downloadOut("md"));
-
-// توليد مفتاح عشوائي فور فتح الصفحة
-setRandomKey();
-</script>
+  </script>
 </body>
 </html>
