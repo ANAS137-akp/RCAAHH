@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSTXCAAHH Bt8440</title>
+  <title>RSTXCAAHH Bt8448 Base64</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -16,63 +16,23 @@
       --danger: #ef4444;
     }
     * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body {
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    .container { max-width: 920px; margin: 0 auto; }
-    .header {
-      text-align: center;
-      margin-bottom: 24px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid var(--border);
-    }
+    body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); line-height: 1.6; }
+    .container { max-width: 940px; margin: 0 auto; }
+    .header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
     .header h1 { margin: 0 0 8px; color: var(--accent); font-size: 1.8rem; }
-    .badge {
-      display: inline-block;
-      background: rgba(56, 189, 248, 0.15);
-      color: var(--accent);
-      padding: 4px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      margin: 2px;
-    }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 20px;
-    }
+    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; margin: 2px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
     label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-    textarea, input[type="text"] {
-      width: 100%;
-      background: #0b1220;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 12px;
-      font-size: 0.95rem;
-      resize: vertical;
+    textarea, input[type="text"], select {
+      width: 100%; background: #0b1220; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 0.95rem;
     }
-    input[readonly] {
-      background: #080d18;
-      color: #7dd3fc;
-      cursor: not-allowed;
-    }
-    textarea:focus, input:focus { outline: none; border-color: var(--accent); }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    textarea { resize: vertical; }
+    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
     button {
-      cursor: pointer;
-      border: none;
-      border-radius: 8px;
-      padding: 10px 18px;
-      font-weight: 600;
-      font-size: 0.95rem;
-      transition: opacity 0.2s;
+      cursor: pointer; border: none; border-radius: 8px; padding: 10px 18px;
+      font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s;
     }
     button:hover { opacity: 0.9; }
     button:disabled { opacity: 0.5; cursor: not-allowed; }
@@ -80,13 +40,7 @@
     .btn-success { background: var(--success); color: #0b1220; }
     .btn-secondary { background: #334155; color: var(--text); }
     .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-    .status {
-      margin-top: 12px;
-      padding: 10px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      display: none;
-    }
+    .status { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
     .status.ok { display: block; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid #166534; }
     .status.err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid #991b1b; }
     .status.info { display: block; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid #075985; }
@@ -100,40 +54,61 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>نظام التشفير المتسلسل RSTXCAAHH v3</h1>
+      <h1>RSTXCAAHH v3 — تشفير النصوص والملفات (Base64)</h1>
       <div>
         <span class="badge">8448 بت (1056 بايت)</span>
         <span class="badge">1,000,000 جولة PBKDF2-SHA512</span>
-        <span class="badge">مفتاح عشوائي إجباري</span>
+        <span class="badge">مفتاح عشوائي بشروط صارمة</span>
       </div>
     </div>
 
-    <!-- قسم المفتاح العشوائي الإجباري -->
+    <!-- قسم المفتاح العشوائي المشروط -->
     <div class="card">
-      <label for="secretKey">المفتاح العشوائي (إجباري — لا يمكن كتابته يدوياً):</label>
+      <label for="secretKey">المفتاح العشوائي (يُسمح فقط بمفتاح عشوائي يحقق الشروط أو المُولّد):</label>
       <div class="row" style="margin-top:0;">
         <input
           type="text"
           id="secretKey"
           class="mono"
           style="flex:1;"
-          readonly
-          aria-readonly="true"
-          placeholder="اضغط (توليد مفتاح عشوائي) أولاً — الكتابة اليدوية معطلة..."
+          placeholder="مثال مُولّد: #9k$P2m!xL8@vQ4*nR7&zT1^wY6%..."
+          oninput="checkKeyLive()"
         />
         <button class="btn-primary" id="btnGenKey" type="button" onclick="genKey()">توليد مفتاح عشوائي</button>
         <button class="btn-secondary" type="button" onclick="copyKey()">نسخ المفتاح</button>
       </div>
-      <div class="hint">ملاحظة: لا يُسمح بإدخال مفتاح من عندك؛ يجب توليد مفتاح عشوائي عبر الزر قبل التشفير أو فك التشفير.</div>
+      <div class="hint" id="keyRuleHint">
+        الشروط: طول 24 رمزاً فأكثر، يحتوي على (حروف كبيرة وصغيرة، أرقام، ورموز مثل !@#$%^&*)، وبدون مسافات أو تكرار ممل أو كلمات عادية.
+      </div>
     </div>
 
-    <!-- قسم الإدخال والعمليات -->
+    <!-- قسم الملفات (.html, .java, وغيرها) -->
     <div class="card">
-      <label for="inputText">النص الأصلي (للتشفير) أو حزمة الـ Hex (لفك التشفير):</label>
-      <textarea id="inputText" rows="5" placeholder="اكتب رسالتك هنا للتشفير، أو الصق حزمة الـ Hex هنا لفك التشفير..."></textarea>
+      <label for="fileInput">اختيار ملف للتشفير أو فك التشفير (مثل .html أو .java أو .txt):</label>
+      <div class="row" style="margin-top:0;">
+        <input type="file" id="fileInput" style="flex:1;" onchange="handleFileSelect(event)" />
+        <label for="fileExt" style="margin:0;">صيغة الحفظ:</label>
+        <select id="fileExt" class="mono" style="width:auto;">
+          <option value=".html">.html</option>
+          <option value=".java">.java</option>
+          <option value=".js">.js</option>
+          <option value=".py">.py</option>
+          <option value=".txt">.txt</option>
+        </select>
+      </div>
       <div class="row">
-        <button class="btn-primary" id="btnEnc" type="button" onclick="doEncrypt()">تشفير (Encrypt)</button>
-        <button class="btn-success" id="btnDec" type="button" onclick="doDecrypt()">فك التشفير (Decrypt)</button>
+        <button class="btn-primary" id="btnEncFile" type="button" onclick="encryptLoadedFile()">تشفير الملف (نص ← Base64 ← تشفير)</button>
+        <button class="btn-success" id="btnDecFile" type="button" onclick="decryptAndSaveFile()">فك تشفير وحفظ الملف بالصيغة</button>
+      </div>
+    </div>
+
+    <!-- قسم النصوص / حزمة Hex -->
+    <div class="card">
+      <label for="inputText">النص أو الكود (للتشفير) أو حزمة الـ Hex (لفك التشفير):</label>
+      <textarea id="inputText" rows="5" placeholder="اكتب النص/الكود هنا أو اختر ملفاً بالأعلى، أو الصق حزمة Hex لفك التشفير..."></textarea>
+      <div class="row">
+        <button class="btn-primary" id="btnEnc" type="button" onclick="doEncryptText()">تشفير النص (عبر Base64)</button>
+        <button class="btn-success" id="btnDec" type="button" onclick="doDecryptText()">فك تشفير النص</button>
         <button class="btn-secondary" type="button" onclick="swapTexts()">نقل النتيجة للإدخال</button>
       </div>
       <div id="statusBox" class="status"></div>
@@ -201,11 +176,26 @@
       function fromHex(hex) {
         const clean = hex.trim().replace(/\s+/g, "");
         if (!clean || clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) {
-          throw new Error("النص المدخل ليس حزمة Hex صالحة (يجب أن يكون ناتج تشفير سابق)");
+          throw new Error("النص المدخل ليس حزمة Hex صالحة");
         }
         const out = new Uint8Array(clean.length / 2);
         for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
         return out;
+      }
+
+      // تحويل نص UTF-8 إلى Base64 والعكس بشكل يدعم العربية والرموز
+      function textToBase64(str) {
+        const bytes = te.encode(str);
+        let bin = "";
+        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+        return btoa(bin);
+      }
+
+      function base64ToText(b64) {
+        const bin = atob(b64.trim());
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return td.decode(bytes);
       }
 
       function zeroize(...bufs) {
@@ -228,10 +218,59 @@
         return new Uint8Array(await crypto.subtle.sign("HMAC", key, data));
       }
 
-      function generateRandomKey(byteLen = 64) {
-        const b = new Uint8Array(byteLen);
-        crypto.getRandomValues(b);
-        return toHex(b);
+      // توليد مفتاح عشوائي يحقق جميع الشروط (حروف كبيرة/صغيرة + أرقام + رموز + توزيع عشوائي)
+      function generateStrictRandomKey(length = 32) {
+        const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+        const lower = "abcdefghijkmnopqrstuvwxyz";
+        const digits = "23456789";
+        const symbols = "!@#$%^&*()-_=+[]{};:,.?/";
+        const all = upper + lower + digits + symbols;
+
+        const requiredPools = [upper, lower, digits, symbols];
+        const chars = [];
+        const randBuf = new Uint8Array(length * 2);
+        crypto.getRandomValues(randBuf);
+
+        for (let i = 0; i < requiredPools.length; i++) {
+          chars.push(requiredPools[i][randBuf[i] % requiredPools[i].length]);
+        }
+        while (chars.length < length) {
+          const idx = randBuf[chars.length] % all.length;
+          chars.push(all[idx]);
+        }
+
+        // خلط عشوائي (Fisher-Yates) لضمان أماكن عشوائية للرموز والأرقام والحروف
+        for (let i = chars.length - 1; i > 0; i--) {
+          const j = randBuf[(length + i) % randBuf.length] % (i + 1);
+          const tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
+        }
+        return chars.join("");
+      }
+
+      // التحقق الصارم: يمنع النصوص العادية ويقبل فقط المفاتيح العشوائية المحققة للشروط
+      function validateRandomKey(key) {
+        if (!key || key.length < 24) {
+          return { valid: false, reason: "المفتاح قصير (يجب أن يكون 24 رمزاً على الأقل)." };
+        }
+        if (/\s/.test(key)) {
+          return { valid: false, reason: "يُمنع وجود مسافات في المفتاح العشوائي." };
+        }
+        const hasUpper = /[A-Z]/.test(key);
+        const hasLower = /[a-z]/.test(key);
+        const hasDigit = /[0-9]/.test(key);
+        const hasSymbol = /[^A-Za-z0-9\s]/.test(key);
+        if (!hasUpper || !hasLower || !hasDigit || !hasSymbol) {
+          return { valid: false, reason: "يجب أن يحتوي المفتاح على حروف كبيرة وصغيرة وأرقام ورموز خاصة." };
+        }
+        // رفض التكرار الممل أو الأنماط النصية العادية منخفضة التنوع
+        const uniqueChars = new Set(key.split("")).size;
+        if (uniqueChars < 14) {
+          return { valid: false, reason: "المفتاح يفتقر للعشوائية (عدد الرموز المختلفة قليل جداً)." };
+        }
+        if (/(.)\1{3,}/.test(key) || /password|admin|secret|qwerty|1234|abcd/i.test(key)) {
+          return { valid: false, reason: "تم رفض المفتاح لاحتوائه على تكرار أو نمط نصي عادي." };
+        }
+        return { valid: true, reason: "المفتاح العشوائي محقق لجميع الشروط." };
       }
 
       async function deriveKeys8448bit(secretKey, salt32) {
@@ -251,6 +290,147 @@
           chachaKey:    raw.slice(416, 448),
           aes256Key:    raw.slice(448, 480),
           aes128Key:    raw.slice(480, 496),
+          hmac512Key:   raw.slice(496, 624),
+          hmac256Key:   raw.slice(624, 752),
+          extraEntropy: raw.slice(752, 1056)
+        };
+        keys.rhcKey64 = await hmacBytes("SHA-512", keys.rhcSeed, concatBytes(salt32, keys.extraEntropy.slice(0, 32)));
+        zeroize(raw, passBuf);
+        return keys;
+      }
+
+      function applyRandomPadding(data) {
+        const r = new Uint8Array(1);
+        crypto.getRandomValues(r);
+        const padLen = 16 + (r[0] % 49);
+        const pad = new Uint8Array(padLen);
+        crypto.getRandomValues(pad);
+        return concatBytes(data, pad, new Uint8Array([padLen]));
+      }
+
+      function removeRandomPadding(padded) {
+        if (padded.length < 17) throw new Error("طول الحشو العشوائي غير صالح");
+        const padLen = padded[padded.length - 1];
+        if (padLen < 16 || padLen > 64 || padLen + 1 > padded.length) throw new Error("قيمة الحشو العشوائي غير صالحة");
+        return padded.slice(0, padded.length - padLen - 1);
+      }
+
+      async function buildDynamicSbox(key64, dataLen) {
+        const sFwd = new Uint8Array(256);
+        const sInv = new Uint8Array(256);
+        for (let i = 0; i < 256; i++) sFwd[i] = i;
+        const lenBytes = new Uint8Array(4);
+        new DataView(lenBytes.buffer).setUint32(0, u32(dataLen), true);
+        const chunks = [];
+        for (let blk = 0; blk < 10; blk++) {
+          chunks.push(await hmacBytes("SHA-512", key64, concatBytes(lenBytes, new Uint8Array([blk]))));
+        }
+        const stream = concatBytes(...chunks);
+        let ptr = 0;
+        for (let i = 255; i > 0; i--) {
+          const r = (stream[ptr] << 8) | stream[ptr + 1];
+          ptr += 2;
+          const j = r % (i + 1);
+          const tmp = sFwd[i]; sFwd[i] = sFwd[j]; sFwd[j] = tmp;
+        }
+        for (let i = 0; i < 256; i++) sInv[sFwd[i]] = i;
+        return { sFwd, sInv };
+      }
+
+      function globalDiffusion(buf, key64, rev) {
+        const out = new Uint8Array(buf);
+        const n = out.length;
+        if (n < 2) return out;
+        if (!rev) {
+          for (let i = 1; i < n; i++) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
+          for (let i = n - 2; i >= 0; i--) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
+        } else {
+          for (let i = 0; i < n - 1; i++) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
+          for (let i = n - 1; i > 0; i--) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
+        }
+        return out;
+      }
+
+      function feistel4(buf, key64, iv16, rev) {
+        const out = new Uint8Array(buf);
+        const quads = Math.floor(out.length / 4);
+        for (let q = 0; q < quads; q++) {
+          const o = q * 4;
+          let b0 = out[o], b1 = out[o + 1], b2 = out[o + 2], b3 = out[o + 3];
+          if (!rev) {
+            for (let s = 0; s < 4; s++) {
+              const k = key64[(q + s) & 63];
+              const iv = iv16[(q + s) & 15];
+              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
+              const nb0 = (b1 ^ (((b0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
+              const nb2 = (b3 ^ (((b2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
+              b1 = b2; b3 = b0; b0 = nb0; b2 = nb2;
+            }
+          } else {
+            for (let s = 3; s >= 0; s--) {
+              const k = key64[(q + s) & 63];
+              const iv = iv16[(q + s) & 15];
+              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
+              const ob0 = b3, ob2 = b1;
+              const ob1 = (b0 ^ (((ob0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
+              const ob3 = (b2 ^ (((ob2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
+              b0 = ob0; b1 = ob1; b2 = ob2; b3 = ob3;
+            }
+          }
+          out[o] = b0; out[o + 1] = b1; out[o + 2] = b2; out[o + 3] = b3;
+        }
+        for (let i = quads * 4; i < out.length; i++) {
+          const k = key64[i & 63];
+          const iv = iv16[i & 15];
+          const shift = ((k + i) % 7) + 1;
+          if (!rev) out[i] = rotl8(((out[i] + k) & 0xFF) ^ iv, shift);
+          else out[i] = ((rotr8(out[i], shift) ^ iv) - k) & 0xFF;
+        }
+        return out;
+      }
+
+      function ideas411(buf, key64, iv16, rev) {
+        const out = new Uint8Array(buf);
+        const n = out.length;
+        for (let step = 0; step < TOTAL_IDEAS; step++) {
+          const id = rev ? (TOTAL_IDEAS - step) : (step + 1);
+          const k = id - 1;
+          const ed = (EULER_E.charCodeAt((id * 3) % EULER_E.length) - 48) ^ key64[id & 63];
+          const ied = (INV_E.charCodeAt((id * 5) % INV_E.length) - 48) ^ key64[(id * 3) & 63];
+          const shift = ((id * 7 + ed + 3) % 7) + 1;
+          const xorMask = ((id * 37 + ed * 19 + ied * 11) & 0xFF) || 0x5A;
+          const addKey = (id * 53 + ied * 23 + ed * 7) & 0xFF;
+          const stride = ((id + ed) % 4) + 2;
+          const ivb = iv16[(k + FIXED_ROUNDS) & 15];
+          const kmb = key64[(k + FIXED_ROUNDS) & 63];
+          const dynAdd = (addKey + kmb + ivb + (n & 0xFF)) & 0xFF;
+          const dynXor = (xorMask ^ ivb ^ (FIXED_ROUNDS & 0xFF) ^ ((n >>> 8) & 0xFF)) & 0xFF;
+
+          for (let i = 0; i < n; i += stride) {
+            const nbShift = (shift + (i & 3)) & 7;
+            if (!rev) {
+              let v = ((out[i] + dynAdd + (i & 15)) & 0xFF) ^ dynXor;
+              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayEnc8(v);
+              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
+              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
+              out[i] = rotl8(v, nbShift);
+            } else {
+              let v = rotr8(out[i], nbShift);
+              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
+              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
+              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayDec8(v);
+              out[i] = ((v ^ dynXor) - dynAdd - (i & 15)) & 0xFF;
+            }
+          }
+        }
+        return out;
+      }
+
+      async function rhcLayer(data, key64, iv16, rev) {
+        const { sFwd, sInv } = await buildDynamicSbox(key64, data.length);
+        if (!rev) {
+          let x = globalDiffusion(data, key64, false);
+          x = feistel4(x, key64, iice(480, 496),
           hmac512Key:   raw.slice(496, 624),
           hmac256Key:   raw.slice(624, 752),
           extraEntropy: raw.slice(752, 1056)
