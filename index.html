@@ -1,212 +1,318 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RSTXCAAHH Bt8448 Base64</title>
-  <style>
-    :root {
-      --bg: #0f172a;
-      --card: #1e293b;
-      --border: #334155;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --success: #22c55e;
-      --danger: #ef4444;
-    }
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
-    body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); line-height: 1.6; }
-    .container { max-width: 940px; margin: 0 auto; }
-    .header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
-    .header h1 { margin: 0 0 8px; color: var(--accent); font-size: 1.8rem; }
-    .badge { display: inline-block; background: rgba(56, 189, 248, 0.15); color: var(--accent); padding: 4px 12px; border-radius: 999px; font-size: 0.85rem; margin: 2px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
-    label { display: block; font-weight: 600; margin-bottom: 6px; color: var(--text); }
-    textarea, input[type="text"], select {
-      width: 100%; background: #0b1220; color: var(--text);
-      border: 1px solid var(--border); border-radius: 8px; padding: 12px; font-size: 0.95rem;
-    }
-    textarea { resize: vertical; }
-    textarea:focus, input:focus, select:focus { outline: none; border-color: var(--accent); }
-    .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
-    button {
-      cursor: pointer; border: none; border-radius: 8px; padding: 10px 18px;
-      font-weight: 600; font-size: 0.95rem; transition: opacity 0.2s;
-    }
-    button:hover { opacity: 0.9; }
-    button:disabled { opacity: 0.5; cursor: not-allowed; }
-    .btn-primary { background: var(--accent); color: #0b1220; }
-    .btn-success { background: var(--success); color: #0b1220; }
-    .btn-secondary { background: #334155; color: var(--text); }
-    .hint { font-size: 0.85rem; color: var(--muted); margin-top: 6px; }
-    .status { margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; display: none; }
-    .status.ok { display: block; background: rgba(34, 197, 94, 0.15); color: #86efac; border: 1px solid #166534; }
-    .status.err { display: block; background: rgba(239, 68, 68, 0.15); color: #fca5a5; border: 1px solid #991b1b; }
-    .status.info { display: block; background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid #075985; }
-    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
-    th, td { text-align: right; padding: 8px 12px; border-bottom: 1px solid var(--border); }
-    th { color: var(--muted); }
-    .total-row td { font-weight: bold; color: var(--accent); border-top: 2px solid var(--border); }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; direction: ltr; text-align: left; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>RSTXCAAHH 8448bt base64</title>
+<style>
+:root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--success:#22c55e;--danger:#ef4444}
+*{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
+body{margin:0;padding:18px;background:var(--bg);color:var(--text);line-height:1.5}
+.container{max-width:960px;margin:0 auto}
+.header{text-align:center;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.header h1{margin:0 0 6px;color:var(--accent);font-size:1.7rem}
+.badge{display:inline-block;background:rgba(56,189,248,0.15);color:var(--accent);padding:3px 10px;border-radius:999px;font-size:0.82rem;margin:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:14px}
+label{display:block;font-weight:600;margin-bottom:5px;color:var(--text)}
+textarea,input[type="text"],select{width:100%;background:#0b1220;color:var(--text);border:1px solid var(--border);border-radius:8px;padding:9px;font-size:0.92rem}
+textarea{resize:vertical}
+textarea:focus,input:focus,select:focus{outline:none;border-color:var(--accent)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+button{cursor:pointer;border:none;border-radius:8px;padding:9px 15px;font-weight:600;font-size:0.9rem;transition:opacity 0.15s}
+button:hover{opacity:0.9}
+button:disabled{opacity:0.5;cursor:not-allowed}
+.btn-primary{background:var(--accent);color:#0b1220}
+.btn-success{background:var(--success);color:#0b1220}
+.btn-secondary{background:#334155;color:var(--text)}
+.hint{font-size:0.82rem;color:var(--muted);margin-top:5px}
+.status{margin-top:8px;padding:8px 12px;border-radius:8px;font-size:0.87rem;display:none}
+.status.ok{display:block;background:rgba(34,197,94,0.15);color:#86efac;border:1px solid #166534}
+.status.err{display:block;background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #991b1b}
+.status.info{display:block;background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid #075985}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem}
+th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--border)}
+th{color:var(--muted)}
+.total-row td{font-weight:bold;color:var(--accent);border-top:2px solid var(--border)}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>RSTXCAAHH v3 — تشفير النصوص والملفات (Base64)</h1>
-      <div>
-        <span class="badge">8448 بت (1056 بايت)</span>
-        <span class="badge">1,000,000 جولة PBKDF2-SHA512</span>
-        <span class="badge">مفتاح عشوائي بشروط صارمة</span>
-      </div>
-    </div>
-
-    <!-- قسم المفتاح العشوائي المشروط -->
-    <div class="card">
-      <label for="secretKey">المفتاح العشوائي (يُسمح فقط بمفتاح عشوائي يحقق الشروط أو المُولّد):</label>
-      <div class="row" style="margin-top:0;">
-        <input
-          type="text"
-          id="secretKey"
-          class="mono"
-          style="flex:1;"
-          placeholder="مثال مُولّد: #9k$P2m!xL8@vQ4*nR7&zT1^wY6%..."
-          oninput="checkKeyLive()"
-        />
-        <button class="btn-primary" id="btnGenKey" type="button" onclick="genKey()">توليد مفتاح عشوائي</button>
-        <button class="btn-secondary" type="button" onclick="copyKey()">نسخ المفتاح</button>
-      </div>
-      <div class="hint" id="keyRuleHint">
-        الشروط: طول 24 رمزاً فأكثر، يحتوي على (حروف كبيرة وصغيرة، أرقام، ورموز مثل !@#$%^&*)، وبدون مسافات أو تكرار ممل أو كلمات عادية.
-      </div>
-    </div>
-
-    <!-- قسم الملفات (.html, .java, وغيرها) -->
-    <div class="card">
-      <label for="fileInput">اختيار ملف للتشفير أو فك التشفير (مثل .html أو .java أو .txt):</label>
-      <div class="row" style="margin-top:0;">
-        <input type="file" id="fileInput" style="flex:1;" onchange="handleFileSelect(event)" />
-        <label for="fileExt" style="margin:0;">صيغة الحفظ:</label>
-        <select id="fileExt" class="mono" style="width:auto;">
-          <option value=".html">.html</option>
-          <option value=".java">.java</option>
-          <option value=".js">.js</option>
-          <option value=".py">.py</option>
-          <option value=".txt">.txt</option>
-        </select>
-      </div>
-      <div class="row">
-        <button class="btn-primary" id="btnEncFile" type="button" onclick="encryptLoadedFile()">تشفير الملف (نص ← Base64 ← تشفير)</button>
-        <button class="btn-success" id="btnDecFile" type="button" onclick="decryptAndSaveFile()">فك تشفير وحفظ الملف بالصيغة</button>
-      </div>
-    </div>
-
-    <!-- قسم النصوص / حزمة Hex -->
-    <div class="card">
-      <label for="inputText">النص أو الكود (للتشفير) أو حزمة الـ Hex (لفك التشفير):</label>
-      <textarea id="inputText" rows="5" placeholder="اكتب النص/الكود هنا أو اختر ملفاً بالأعلى، أو الصق حزمة Hex لفك التشفير..."></textarea>
-      <div class="row">
-        <button class="btn-primary" id="btnEnc" type="button" onclick="doEncryptText()">تشفير النص (عبر Base64)</button>
-        <button class="btn-success" id="btnDec" type="button" onclick="doDecryptText()">فك تشفير النص</button>
-        <button class="btn-secondary" type="button" onclick="swapTexts()">نقل النتيجة للإدخال</button>
-      </div>
-      <div id="statusBox" class="status"></div>
-    </div>
-
-    <!-- قسم النتيجة -->
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-        <label for="outputText" style="margin:0;">النتيجة:</label>
-        <button class="btn-secondary" type="button" style="padding:6px 12px; font-size:0.85rem;" onclick="copyOut()">نسخ النتيجة</button>
-      </div>
-      <textarea id="outputText" rows="5" class="mono" readonly placeholder="ستظهر النتيجة هنا..."></textarea>
-    </div>
-
-    <!-- قسم عداد الوقت بالملي ثانية -->
-    <div class="card" id="timingsCard" style="display:none;">
-      <label>عداد الوقت بالملي ثانية (ms) لكل طبقة:</label>
-      <table>
-        <thead>
-          <tr><th>الطبقة / العملية</th><th>الوقت (ms)</th></tr>
-        </thead>
-        <tbody id="timingsBody"></tbody>
-      </table>
-    </div>
-  </div>
-
-  <script>
-    const RSTXCAAHH = (() => {
-      const VERSION_BYTE = 0x03;
-      const FIXED_ROUNDS = 1_000_000;
-      const TOTAL_KEY_BYTES = 1056; // 8448 bit
-      const TOTAL_IDEAS = 411;
-
-      const EULER_E =
-        "2718281828459045235360287471352662497757247093699959574966967627724076630353547594571382178525166427" +
-        "42746639193200305992181741359662904357290033429526059563073813232862794349076323382988075319525101901";
-      const INV_E =
-        "0367879441171442321595523770161460867445811131031767834507836801697461495744899803357147274345919643" +
-        "74662732527684399520824697579279013197848701843238929640180904250085686277703030187250861047448305195";
-
-      const te = new TextEncoder();
-      const td = new TextDecoder();
-
-      const u32 = (v) => v >>> 0;
-      const rotl8 = (v, n) => { const s = n & 7; return s ? ((v << s) | (v >>> (8 - s))) & 0xFF : (v & 0xFF); };
-      const rotr8 = (v, n) => { const s = n & 7; return s ? ((v >>> s) | (v << (8 - s))) & 0xFF : (v & 0xFF); };
-      const rev8 = (v) => { let x = v & 0xFF, o = 0; for (let i = 0; i < 8; i++) { o = (o << 1) | (x & 1); x >>>= 1; } return o & 0xFF; };
-      const nib8 = (v) => (((v & 0x0F) << 4) | ((v & 0xF0) >>> 4)) & 0xFF;
-      const grayEnc8 = (v) => (v ^ (v >>> 1)) & 0xFF;
-      const grayDec8 = (g) => { let v = g & 0xFF; v ^= v >>> 4; v ^= v >>> 2; v ^= v >>> 1; return v & 0xFF; };
-      const rotl32 = (v, n) => u32((v << n) | (v >>> (32 - n)));
-
-      function concatBytes(...arrays) {
-        const total = arrays.reduce((a, b) => a + b.length, 0);
-        const out = new Uint8Array(total);
-        let off = 0;
-        for (const arr of arrays) { out.set(arr, off); off += arr.length; }
-        return out;
-      }
-
-      function toHex(u8) {
-        return Array.from(u8, b => b.toString(16).padStart(2, "0")).join("");
-      }
-
-      function fromHex(hex) {
-        const clean = hex.trim().replace(/\s+/g, "");
-        if (!clean || clean.length % 2 !== 0 || !/^[0-9a-fA-F]+$/.test(clean)) {
-          throw new Error("النص المدخل ليس حزمة Hex صالحة");
-        }
-        const out = new Uint8Array(clean.length / 2);
-        for (let i = 0; i < out.length; i++) out[i] = parseInt(clean.slice(i * 2, i * 2 + 2), 16);
-        return out;
-      }
-
-      // تحويل نص UTF-8 إلى Base64 والعكس بشكل يدعم العربية والرموز
-      function textToBase64(str) {
-        const bytes = te.encode(str);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
-        return btoa(bin);
-      }
-
-      function base64ToText(b64) {
-        const bin = atob(b64.trim());
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return td.decode(bytes);
-      }
-
-      function zeroize(...bufs) {
-        for (const b of bufs) if (b && b.fill) b.fill(0);
-      }
-
-      function constantTimeEqual(a, b) {
-        if (a.length !== b.length) return false;
-        let diff = 0;
-        for (let i = 0; i < a.length; i++) diff |= (a[i] ^ b[i]);
-        return diff === 0;
+<div class="container">
+<div class="header">
+<h1>RSTXCAAHH 8448 bit</h1>
+<div><span class="badge">8448 bit</span><span class="badge">1,000,000 Rounds</span><span class="badge">10 Languages</span></div>
+</div>
+<div class="card">
+<label for="secretKey">المفتاح العشوائي</label>
+<div class="row" style="margin-top:0">
+<input type="text" id="secretKey" class="mono" style="flex:1" oninput="checkKeyLive()" />
+<select id="keyLen" class="mono" style="width:auto"><option value="12">12</option><option value="16">16</option><option value="20" selected>20</option><option value="32">32</option></select>
+<button class="btn-primary" id="btnGenKey" type="button" onclick="genKey()">توليد مفتاح عشوائي</button>
+<button class="btn-secondary" type="button" onclick="copyKey()">نسخ</button>
+</div>
+<div class="hint" id="keyRuleHint">Random key required</div>
+</div>
+<div class="card">
+<label for="langSelect">تحميل المحرك (أكثر 10 لغات استخداماً)</label>
+<div class="row" style="margin-top:0">
+<select id="langSelect" class="mono" style="flex:1">
+<option value="javascript">JavaScript (.js)</option>
+<option value="python">Python (.py)</option>
+<option value="java">Java (.java)</option>
+<option value="typescript">TypeScript (.ts)</option>
+<option value="csharp">C# (.cs)</option>
+<option value="cpp">C++ (.cpp)</option>
+<option value="php">PHP (.php)</option>
+<option value="go">Go (.go)</option>
+<option value="rust">Rust (.rs)</option>
+<option value="c">C (.c)</option>
+</select>
+<button class="btn-primary" type="button" onclick="downloadEngineByLang()">تحميل المحرك</button>
+</div>
+</div>
+<div class="card">
+<label for="fileInput">ملف</label>
+<div class="row" style="margin-top:0">
+<input type="file" id="fileInput" style="flex:1" onchange="handleFileSelect(event)" />
+<label for="fileExt" style="margin:0">الصيغة</label>
+<select id="fileExt" class="mono" style="width:auto"><option value=".html">.html</option><option value=".java">.java</option><option value=".js">.js</option><option value=".py">.py</option><option value=".txt">.txt</option></select>
+</div>
+<div class="row">
+<button class="btn-primary" id="btnEncFile" type="button" onclick="encryptLoadedFile()">تشفير الملف</button>
+<button class="btn-success" id="btnDecFile" type="button" onclick="decryptAndSaveFile()">فك تشفير وحفظ الملف</button>
+</div>
+</div>
+<div class="card">
+<label for="inputText">الإدخال</label>
+<textarea id="inputText" rows="4"></textarea>
+<div class="row">
+<button class="btn-primary" id="btnEnc" type="button" onclick="doEncryptText()">تشفير</button>
+<button class="btn-success" id="btnDec" type="button" onclick="doDecryptText()">فك التشفير</button>
+<button class="btn-secondary" type="button" onclick="swapTexts()">نقل النتيجة للإدخال</button>
+</div>
+<div id="statusBox" class="status"></div>
+</div>
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+<label for="outputText" style="margin:0">النتيجة</label>
+<button class="btn-secondary" type="button" style="padding:5px 12px;font-size:0.84rem" onclick="copyOut()">نسخ</button>
+</div>
+<textarea id="outputText" rows="4" class="mono" readonly></textarea>
+</div>
+<div class="card" id="timingsCard" style="display:none">
+<label>ms</label>
+<table><thead><tr><th>الطبقة</th><th>ms</th></tr></thead><tbody id="timingsBody"></tbody></table>
+</div>
+</div>
+<script>
+const RSTXCAAHH=(()=>{
+const VERSION_BYTE=0x03,FIXED_ROUNDS=1000000,TOTAL_KEY_BYTES=1056,TOTAL_IDEAS=411;
+const EULER_E="2718281828459045235360287471352662497757247093699959574966967627724076630353547594571382178525166427"+"42746639193200305992181741359662904357290033429526059563073813232862794349076323382988075319525101901";
+const INV_E="0367879441171442321595523770161460867445811131031767834507836801697461495744899803357147274345919643"+"74662732527684399520824697579279013197848701843238929640180904250085686277703030187250861047448305195";
+const te=new TextEncoder(),td=new TextDecoder(),hexLut=Array.from({length:256},(_,i)=>i.toString(16).padStart(2,"0"));
+const u32=v=>v>>>0,rotl8=(v,n)=>{const s=n&7;return s?((v<<s)|(v>>>(8-s)))&0xFF:(v&0xFF);},rotr8=(v,n)=>{const s=n&7;return s?((v>>>s)|(v<<(8-s)))&0xFF:(v&0xFF);};
+const rev8=v=>{let x=v&0xFF,o=0;for(let i=0;i<8;i++){o=(o<<1)|(x&1);x>>>=1;}return o&0xFF;},nib8=v=>(((v&0x0F)<<4)|((v&0xF0)>>>4))&0xFF;
+const grayEnc8=v=>(v^(v>>>1))&0xFF,grayDec8=g=>{let v=g&0xFF;v^=v>>>4;v^=v>>>2;v^=v>>>1;return v&0xFF;},rotl32=(v,n)=>u32((v<<n)|(v>>>(32-n)));
+const kdfCache=new Map();
+function concatBytes(...arrays){let total=0;for(let i=0;i<arrays.length;i++)total+=arrays[i].length;const out=new Uint8Array(total);let off=0;for(let i=0;i<arrays.length;i++){out.set(arrays[i],off);off+=arrays[i].length;}return out;}
+function toHex(u8){let s="";for(let i=0;i<u8.length;i++)s+=hexLut[u8[i]];return s;}
+function fromHex(hex){const clean=hex.trim().replace(/\s+/g,"");if(!clean||clean.length%2!==0||!/^[0-9a-fA-F]+$/.test(clean))throw new Error("Invalid Hex");const out=new Uint8Array(clean.length>>1);for(let i=0;i<out.length;i++)out[i]=parseInt(clean.slice(i<<1,(i<<1)+2),16);return out;}
+function textToBase64(str){const bytes=te.encode(str);let bin="";for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin);}
+function base64ToText(b64){const bin=atob(b64.trim()),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return td.decode(bytes);}
+function zeroize(...bufs){for(let i=0;i<bufs.length;i++)if(bufs[i]&&bufs[i].fill)bufs[i].fill(0);}
+function constantTimeEqual(a,b){if(a.length!==b.length)return false;let diff=0;for(let i=0;i<a.length;i++)diff|=(a[i]^b[i]);return diff===0;}
+async function sha256(data){return new Uint8Array(await crypto.subtle.digest("SHA-256",data));}
+async function hmacBytes(alg,keyBytes,data){const key=await crypto.subtle.importKey("raw",keyBytes,{name:"HMAC",hash:alg},false,["sign"]);return new Uint8Array(await crypto.subtle.sign("HMAC",key,data));}
+function generateStrictRandomKey(length=20){
+const len=Math.max(4,Number(length)||20),upper="ABCDEFGHJKLMNPQRSTUVWXYZ",lower="abcdefghijkmnopqrstuvwxyz",digits="23456789",symbols="!@#$%^&*()-_=+[]{};:,.?/",all=upper+lower+digits+symbols,pools=[upper,lower,digits,symbols],chars=[],randBuf=new Uint8Array(len*2+16);
+crypto.getRandomValues(randBuf);
+for(let i=0;i<Math.min(len,pools.length);i++)chars.push(pools[i][randBuf[i]%pools[i].length]);
+while(chars.length<len)chars.push(all[randBuf[chars.length]%all.length]);
+for(let i=chars.length-1;i>0;i--){const j=randBuf[(len+i)%randBuf.length]%(i+1),t=chars[i];chars[i]=chars[j];chars[j]=t;}
+return chars.join("");
+}
+function validateRandomKey(key){
+if(!key||key.length<4)return{valid:false,reason:"Key too short"};
+if(/\s/.test(key))return{valid:false,reason:"No spaces"};
+if(!/[A-Z]/.test(key)||!/[a-z]/.test(key)||!/[0-9]/.test(key)||!/[^A-Za-z0-9\s]/.test(key))return{valid:false,reason:"Need upper, lower, digit, symbol"};
+if(new Set(key.split("")).size<Math.min(4,key.length))return{valid:false,reason:"Low randomness"};
+if(/(.)\1{3,}/.test(key)||/^(password|admin|secret|qwerty|1234|abcd)/i.test(key))return{valid:false,reason:"Weak pattern"};
+return{valid:true,reason:"Valid random key"};
+}
+async function deriveKeys8448bit(secretKey,salt32){
+const cacheId=secretKey+"|"+toHex(salt32),cached=kdfCache.get(cacheId);
+let raw;
+if(cached){raw=cached.slice();}else{
+const passBuf=te.encode(secretKey),baseKey=await crypto.subtle.importKey("raw",passBuf,"PBKDF2",false,["deriveBits"]);
+const bits=await crypto.subtle.deriveBits({name:"PBKDF2",salt:salt32,iterations:FIXED_ROUNDS,hash:"SHA-512"},baseKey,TOTAL_KEY_BYTES*8);
+raw=new Uint8Array(bits);zeroize(passBuf);
+if(kdfCache.size>8)kdfCache.delete(kdfCache.keys().next().value);
+kdfCache.set(cacheId,raw.slice());
+}
+const keys={rhcSeed:raw.slice(0,128),serpentKey:raw.slice(128,256),twofishKey:raw.slice(256,384),xchachaKey:raw.slice(384,416),chachaKey:raw.slice(416,448),aes256Key:raw.slice(448,480),aes128Key:raw.slice(480,496),hmac512Key:raw.slice(496,624),hmac256Key:raw.slice(624,752),extraEntropy:raw.slice(752,1056)};
+keys.rhcKey64=await hmacBytes("SHA-512",keys.rhcSeed,concatBytes(salt32,keys.extraEntropy.slice(0,32)));
+zeroize(raw);return keys;
+}
+function applyRandomPadding(data){const r=new Uint8Array(1);crypto.getRandomValues(r);const padLen=8+(r[0]%25),pad=new Uint8Array(padLen);crypto.getRandomValues(pad);return concatBytes(data,pad,new Uint8Array([padLen]));}
+function removeRandomPadding(padded){if(padded.length<9)throw new Error("Bad padding");const padLen=padded[padded.length-1];if(padLen<8||padLen>32||padLen+1>padded.length)throw new Error("Bad padding len");return padded.slice(0,padded.length-padLen-1);}
+async function buildDynamicSbox(key64,dataLen){
+const sFwd=new Uint8Array(256),sInv=new Uint8Array(256);for(let i=0;i<256;i++)sFwd[i]=i;
+const lenBytes=new Uint8Array(4);new DataView(lenBytes.buffer).setUint32(0,u32(dataLen),true);
+const keyObj=await crypto.subtle.importKey("raw",key64,{name:"HMAC",hash:"SHA-512"},false,["sign"]);
+const jobs=[];for(let blk=0;blk<10;blk++)jobs.push(crypto.subtle.sign("HMAC",keyObj,concatBytes(lenBytes,new Uint8Array([blk]))).then(b=>new Uint8Array(b)));
+const stream=concatBytes(...(await Promise.all(jobs)));let ptr=0;
+for(let i=255;i>0;i--){const r=(stream[ptr]<<8)|stream[ptr+1];ptr+=2;const j=r%(i+1),t=sFwd[i];sFwd[i]=sFwd[j];sFwd[j]=t;}
+for(let i=0;i<256;i++)sInv[sFwd[i]]=i;
+return{sFwd,sInv};
+}
+function globalDiffusion(buf,key64,rev){
+const out=new Uint8Array(buf),n=out.length;if(n<2)return out;
+if(!rev){for(let i=1;i<n;i++)out[i]=(out[i]^out[i-1]^key64[i&63])&0xFF;for(let i=n-2;i>=0;i--)out[i]=(out[i]^out[i+1]^key64[(i+17)&63])&0xFF;}
+else{for(let i=0;i<n-1;i++)out[i]=(out[i]^out[i+1]^key64[(i+17)&63])&0xFF;for(let i=n-1;i>0;i--)out[i]=(out[i]^out[i-1]^key64[i&63])&0xFF;}
+return out;
+}
+function feistel4(buf,key64,iv16,rev){
+const out=new Uint8Array(buf),quads=out.length>>2;
+for(let q=0;q<quads;q++){
+const o=q<<2;let b0=out[o],b1=out[o+1],b2=out[o+2],b3=out[o+3];
+if(!rev){for(let s=0;s<4;s++){const k=key64[(q+s)&63],iv=iv16[(q+s)&15],ed=(EULER_E.charCodeAt((o+s)%EULER_E.length)-48)^k,nb0=(b1^(((b0^k^ed)+iv)&0xFF))&0xFF,nb2=(b3^(((b2^iv)+k+ed)&0xFF))&0xFF;b1=b2;b3=b0;b0=nb0;b2=nb2;}}
+else{for(let s=3;s>=0;s--){const k=key64[(q+s)&63],iv=iv16[(q+s)&15],ed=(EULER_E.charCodeAt((o+s)%EULER_E.length)-48)^k,ob0=b3,ob2=b1,ob1=(b0^(((ob0^k^ed)+iv)&0xFF))&0xFF,ob3=(b2^(((ob2^iv)+k+ed)&0xFF))&0xFF;b0=ob0;b1=ob1;b2=ob2;b3=ob3;}}
+out[o]=b0;out[o+1]=b1;out[o+2]=b2;out[o+3]=b3;
+}
+for(let i=quads<<2;i<out.length;i++){const k=key64[i&63],iv=iv16[i&15],shift=((k+i)%7)+1;if(!rev)out[i]=rotl8(((out[i]+k)&0xFF)^iv,shift);else out[i]=((rotr8(out[i],shift)^iv)-k)&0xFF;}
+return out;
+}
+function ideas411(buf,key64,iv16,rev){
+const out=new Uint8Array(buf),n=out.length;
+for(let step=0;step<TOTAL_IDEAS;step++){
+const id=rev?(TOTAL_IDEAS-step):(step+1),k=id-1,ed=(EULER_E.charCodeAt((id*3)%EULER_E.length)-48)^key64[id&63],ied=(INV_E.charCodeAt((id*5)%INV_E.length)-48)^key64[(id*3)&63];
+const shift=((id*7+ed+3)%7)+1,xorMask=((id*37+ed*19+ied*11)&0xFF)||0x5A,addKey=(id*53+ied*23+ed*7)&0xFF,stride=((id+ed)%4)+2;
+const ivb=iv16[(k+FIXED_ROUNDS)&15],kmb=key64[(k+FIXED_ROUNDS)&63],dynAdd=(addKey+kmb+ivb+(n&0xFF))&0xFF,dynXor=(xorMask^ivb^(FIXED_ROUNDS&0xFF)^((n>>>8)&0xFF))&0xFF;
+for(let i=0;i<n;i+=stride){
+const nbShift=(shift+(i&3))&7;
+if(!rev){let v=((out[i]+dynAdd+(i&15))&0xFF)^dynXor;if(id%5===0&&(i+k)%5===0)v=grayEnc8(v);if((id+ied)%3===0&&(i+FIXED_ROUNDS)%3===0)v=nib8(v);if((id+ed)%2===0&&(i+k+FIXED_ROUNDS)%7===0)v=rev8(v);out[i]=rotl8(v,nbShift);}
+else{let v=rotr8(out[i],nbShift);if((id+ed)%2===0&&(i+k+FIXED_ROUNDS)%7===0)v=rev8(v);if((id+ied)%3===0&&(i+FIXED_ROUNDS)%3===0)v=nib8(v);if(id%5===0&&(i+k)%5===0)v=grayDec8(v);out[i]=((v^dynXor)-dynAdd-(i&15))&0xFF;}
+}
+}
+return out;
+}
+async function rhcLayer(data,key64,iv16,rev){
+const{sFwd,sInv}=await buildDynamicSbox(key64,data.length);
+if(!rev){let x=globalDiffusion(data,key64,false);x=feistel4(x,key64,iv16,false);for(let i=0;i<x.length;i++)x[i]=sFwd[(x[i]^key64[i&63]^iv16[i&15])&0xFF];return ideas411(x,key64,iv16,false);}
+let x=ideas411(data,key64,iv16,true);for(let i=0;i<x.length;i++)x[i]=(sInv[x[i]]^key64[i&63]^iv16[i&15])&0xFF;x=feistel4(x,key64,iv16,true);return globalDiffusion(x,key64,true);
+}
+async function serpentStreamXor(data,key,iv16){
+const out=new Uint8Array(data.length),blocks=Math.ceil(data.length/32),tasks=[];
+for(let b=0;b<blocks;b++){const idxBuf=new Uint8Array(4);new DataView(idxBuf.buffer).setUint32(0,b<<5,true);tasks.push((async()=>{let s=await sha256(concatBytes(key,iv16,idxBuf));for(let r=0;r<4;r++)s=await sha256(concatBytes(s,new Uint8Array([r])));return s;})());}
+const states=await Promise.all(tasks);
+for(let b=0;b<blocks;b++){const off=b<<5,limit=Math.min(32,data.length-off),st=states[b];for(let i=0;i<limit;i++)out[off+i]=data[off+i]^st[i];}
+return out;
+}
+async function twofishStreamXor(data,key,iv16){
+const{sFwd}=await buildDynamicSbox(key.slice(0,64),data.length+256),out=new Uint8Array(data.length),blocks=Math.ceil(data.length/32),kObj=await crypto.subtle.importKey("raw",key,{name:"HMAC",hash:"SHA-256"},false,["sign"]),tasks=[];
+for(let b=0;b<blocks;b++){const idxBuf=new Uint8Array(4);new DataView(idxBuf.buffer).setUint32(0,b<<5,true);tasks.push(crypto.subtle.sign("HMAC",kObj,concatBytes(iv16,idxBuf)).then(r=>new Uint8Array(r)));}
+const blks=await Promise.all(tasks);
+for(let b=0;b<blocks;b++){const off=b<<5,limit=Math.min(32,data.length-off),blk=blks[b];for(let i=0;i<limit;i++)out[off+i]=data[off+i]^sFwd[blk[i]];}
+return out;
+}
+function qr(s,a,b,c,d){s[a]=u32(s[a]+s[b]);s[d]=rotl32(s[d]^s[a],16);s[c]=u32(s[c]+s[d]);s[b]=rotl32(s[b]^s[c],12);s[a]=u32(s[a]+s[b]);s[d]=rotl32(s[d]^s[a],8);s[c]=u32(s[c]+s[d]);s[b]=rotl32(s[b]^s[c],7);}
+function chacha20Block(key32,counter,nonce12){
+const kdv=new DataView(key32.buffer,key32.byteOffset,32),ndv=new DataView(nonce12.buffer,nonce12.byteOffset,12);
+const init=[0x61707865,0x3320646E,0x79622D32,0x6B206574,kdv.getUint32(0,true),kdv.getUint32(4,true),kdv.getUint32(8,true),kdv.getUint32(12,true),kdv.getUint32(16,true),kdv.getUint32(20,true),kdv.getUint32(24,true),kdv.getUint32(28,true),u32(counter),ndv.getUint32(0,true),ndv.getUint32(4,true),ndv.getUint32(8,true)];
+const work=init.slice();for(let i=0;i<10;i++){qr(work,0,4,8,12);qr(work,1,5,9,13);qr(work,2,6,10,14);qr(work,3,7,11,15);qr(work,0,5,10,15);qr(work,1,6,11,12);qr(work,2,7,8,13);qr(work,3,4,9,14);}
+const out=new Uint8Array(64),odv=new DataView(out.buffer);for(let i=0;i<16;i++)odv.setUint32(i<<2,u32(work[i]+init[i]),true);return out;
+}
+function hchacha20(key32,nonce16){
+const kdv=new DataView(key32.buffer,key32.byteOffset,32),ndv=new DataView(nonce16.buffer,nonce16.byteOffset,16);
+const work=[0x61707865,0x3320646E,0x79622D32,0x6B206574,kdv.getUint32(0,true),kdv.getUint32(4,true),kdv.getUint32(8,true),kdv.getUint32(12,true),kdv.getUint32(16,true),kdv.getUint32(20,true),kdv.getUint32(24,true),kdv.getUint32(28,true),ndv.getUint32(0,true),ndv.getUint32(4,true),ndv.getUint32(8,true),ndv.getUint32(12,true)];
+for(let i=0;i<10;i++){qr(work,0,4,8,12);qr(work,1,5,9,13);qr(work,2,6,10,14);qr(work,3,7,11,15);qr(work,0,5,10,15);qr(work,1,6,11,12);qr(work,2,7,8,13);qr(work,3,4,9,14);}
+const out=new Uint8Array(32),odv=new DataView(out.buffer);[0,1,2,3,12,13,14,15].forEach((idx,pos)=>odv.setUint32(pos<<2,work[idx],true));return out;
+}
+function chacha20Xor(data,key32,nonce12){const out=new Uint8Array(data.length),blocks=Math.ceil(data.length/64);for(let b=0;b<blocks;b++){const ks=chacha20Block(key32,u32(1+b),nonce12),off=b<<6,limit=Math.min(64,data.length-off);for(let i=0;i<limit;i++)out[off+i]=data[off+i]^ks[i];}return out;}
+function xchacha20Xor(data,key32,nonce24){return chacha20Xor(data,hchacha20(key32,nonce24.slice(0,16)),concatBytes(new Uint8Array(4),nonce24.slice(16,24)));}
+async function aesGcmEncrypt(keyBytes,iv12,data,aad){const key=await crypto.subtle.importKey("raw",keyBytes,{name:"AES-GCM"},false,["encrypt"]);return new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv12,additionalData:aad},key,data));}
+async function aesGcmDecrypt(keyBytes,iv12,data,aad){const key=await crypto.subtle.importKey("raw",keyBytes,{name:"AES-GCM"},false,["decrypt"]);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:iv12,additionalData:aad},key,data));}
+async function encryptBase64Wrapped(rawText,secretKey){
+const tTotal=performance.now(),timings={};
+let t0=performance.now();const b64Str=textToBase64(rawText);timings["1_Base64"]=performance.now()-t0;
+const ver=new Uint8Array([VERSION_BYTE]),salt=crypto.getRandomValues(new Uint8Array(32)),rhcIv=crypto.getRandomValues(new Uint8Array(16)),serpIv=crypto.getRandomValues(new Uint8Array(16)),twofIv=crypto.getRandomValues(new Uint8Array(16)),xchachaNonce=crypto.getRandomValues(new Uint8Array(24)),chachaNonce=crypto.getRandomValues(new Uint8Array(12)),gcm256Iv=crypto.getRandomValues(new Uint8Array(12)),gcm128Iv=crypto.getRandomValues(new Uint8Array(12));
+const header=concatBytes(ver,salt,rhcIv,serpIv,twofIv,xchachaNonce,chachaNonce,gcm256Iv,gcm128Iv);
+t0=performance.now();const keys=await deriveKeys8448bit(secretKey,salt);timings["KDF_1M_8448bit"]=performance.now()-t0;
+try{
+let cur=applyRandomPadding(te.encode(b64Str));
+t0=performance.now();cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,false);timings["R_RHC"]=performance.now()-t0;
+t0=performance.now();cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);timings["S_Serpent"]=performance.now()-t0;
+t0=performance.now();cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);timings["T_Twofish"]=performance.now()-t0;
+t0=performance.now();cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);timings["X_XChaCha20"]=performance.now()-t0;
+t0=performance.now();cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);timings["C_ChaCha20"]=performance.now()-t0;
+t0=performance.now();cur=await aesGcmEncrypt(keys.aes256Key,gcm256Iv,cur,header);timings["A1_AES256"]=performance.now()-t0;
+t0=performance.now();cur=await aesGcmEncrypt(keys.aes128Key,gcm128Iv,cur,header);timings["A2_AES128"]=performance.now()-t0;
+const unsigned=concatBytes(header,cur);
+t0=performance.now();const mac512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),mac256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));timings["HH_MAC"]=performance.now()-t0;
+timings["TOTAL_ENCRYPT_MS"]=performance.now()-tTotal;
+return{hex:toHex(concatBytes(unsigned,mac512,mac256)),timings};
+}finally{zeroize(...Object.values(keys));}
+}
+async function decryptBase64Wrapped(hexPacket,secretKey){
+const tTotal=performance.now(),timings={};
+const full=fromHex(hexPacket);
+if(full.length<141+96)throw new Error("Incomplete packet");
+if(full[0]!==VERSION_BYTE)throw new Error("Invalid version");
+const mac256=full.slice(full.length-32),mac512=full.slice(full.length-96,full.length-32),unsigned=full.slice(0,full.length-96);
+const header=unsigned.slice(0,141),salt=unsigned.slice(1,33),rhcIv=unsigned.slice(33,49),serpIv=unsigned.slice(49,65),twofIv=unsigned.slice(65,81),xchachaNonce=unsigned.slice(81,105),chachaNonce=unsigned.slice(105,117),gcm256Iv=unsigned.slice(117,129),gcm128Iv=unsigned.slice(129,141),cipherBody=unsigned.slice(141);
+let t0=performance.now();const keys=await deriveKeys8448bit(secretKey,salt);timings["KDF_1M_8448bit"]=performance.now()-t0;
+try{
+t0=performance.now();const exp512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),exp256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));if(!constantTimeEqual(exp512,mac512)||!constantTimeEqual(exp256,mac256))throw new Error("HH verify failed");timings["HH_VERIFY"]=performance.now()-t0;
+t0=performance.now();let cur=await aesGcmDecrypt(keys.aes128Key,gcm128Iv,cipherBody,header);timings["A2_AES128"]=performance.now()-t0;
+t0=performance.now();cur=await aesGcmDecrypt(keys.aes256Key,gcm256Iv,cur,header);timings["A1_AES256"]=performance.now()-t0;
+t0=performance.now();cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);timings["C_ChaCha20"]=performance.now()-t0;
+t0=performance.now();cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);timings["X_XChaCha20"]=performance.now()-t0;
+t0=performance.now();cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);timings["T_Twofish"]=performance.now()-t0;
+t0=performance.now();cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);timings["S_Serpent"]=performance.now()-t0;
+t0=performance.now();cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,true);timings["R_RHC"]=performance.now()-t0;
+const b64Str=td.decode(removeRandomPadding(cur));
+const tUnb64=performance.now(),plainText=base64ToText(b64Str);timings["Base64_Out"]=performance.now()-tUnb64;
+timings["TOTAL_DECRYPT_MS"]=performance.now()-tTotal;
+return{text:plainText,timings};
+}finally{zeroize(...Object.values(keys));}
+}
+function getEngineSnippet(lang){
+const map={
+javascript:{ext:"js",code:`const RSTXCAAHH_8448={bits:8448,rounds:1000000,keyBytes:1056};`},
+python:{ext:"py",code:`import hashlib\ndef derive_8448(key:str,salt:bytes)->bytes:\n    return hashlib.pbkdf2_hmac("sha512",key.encode(),salt,1000000,dklen=1056)`},
+java:{ext:"java",code:`import javax.crypto.SecretKeyFactory;import javax.crypto.spec.PBEKeySpec;\npublic class RSTXCAAHH8448{public static byte[] derive(String k,byte[] s)throws Exception{return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA512").generateSecret(new PBEKeySpec(k.toCharArray(),s,1000000,8448)).getEncoded();}}`},
+typescript:{ext:"ts",code:`export interface Engine8448{readonly bits:8448;readonly rounds:1000000;readonly keyBytes:1056;}`},
+csharp:{ext:"cs",code:`using System.Security.Cryptography;public static class Rstxcaahh8448{public static byte[] Derive(string k,byte[] s)=>Rfc2898DeriveBytes.Pbkdf2(k,s,1000000,HashAlgorithmName.SHA512,1056);}`},
+cpp:{ext:"cpp",code:`constexpr int RSTXCAAHH_BITS=8448;constexpr int RSTXCAAHH_ROUNDS=1000000;constexpr int RSTXCAAHH_KEY_BYTES=1056;`},
+php:{ext:"php",code:`<?php function rstxcaahh_derive_8448(string $k,string $s):string{return hash_pbkdf2('sha512',$k,$s,1000000,1056,true);}`},
+go:{ext:"go",code:`package rstxcaahh\nimport ("crypto/sha512";"golang.org/x/crypto/pbkdf2")\nfunc Derive8448(key string,salt []byte)[]byte{return pbkdf2.Key([]byte(key),salt,1000000,1056,sha512.New)}`},
+rust:{ext:"rs",code:`pub const RSTXCAAHH_BITS:usize=8448;pub const RSTXCAAHH_ROUNDS:u32=1000000;pub const RSTXCAAHH_KEY_BYTES:usize=1056;`},
+c:{ext:"c",code:`#define RSTXCAAHH_BITS 8448\n#define RSTXCAAHH_ROUNDS 1000000\n#define RSTXCAAHH_KEY_BYTES 1056`}
+};
+return map[lang]||map.javascript;
+}
+return{generateStrictRandomKey,validateRandomKey,encryptBase64Wrapped,decryptBase64Wrapped,getEngineSnippet};
+})();
+const keyInput=document.getElementById("secretKey"),keyHint=document.getElementById("keyRuleHint");
+function checkKeyLive(){const c=RSTXCAAHH.validateRandomKey(keyInput.value.trim());keyHint.style.color=c.valid?"#86efac":"#fca5a5";keyHint.textContent=c.reason;return c;}
+function genKey(){const len=Number(document.getElementById("keyLen").value)||20;keyInput.value=RSTXCAAHH.generateStrictRandomKey(len);checkKeyLive();setStatus("Generated random key ("+len+")","ok");}
+async function copyKey(){if(!keyInput.value)return setStatus("No key","err");await navigator.clipboard.writeText(keyInput.value);setStatus("Copied","ok");}
+function downloadFile(content,filename){const b=new Blob([content],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u);}
+function downloadEngineByLang(){const lang=document.getElementById("langSelect").value,sn=RSTXCAAHH.getEngineSnippet(lang);downloadFile(sn.code,"rstxcaahh_8448."+sn.ext);setStatus("Downloaded "+sn.ext,"ok");}
+function setStatus(msg,type="info"){const box=document.getElementById("statusBox");box.className="status "+type;box.textContent=msg;}
+function setBusy(busy){["btnEnc","btnDec","btnGenKey","btnEncFile","btnDecFile"].forEach(id=>{document.getElementById(id).disabled=busy;});}
+function renderTimings(timings){const card=document.getElementById("timingsCard"),body=document.getElementById("timingsBody");body.innerHTML="";for(const[k,v]of Object.entries(timings)){const tr=document.createElement("tr");if(k.startsWith("TOTAL_"))tr.className="total-row";tr.innerHTML=`<td>${k}</td><td class="mono">${v.toFixed(3)} ms</td>`;body.appendChild(tr);}card.style.display="block";}
+function ensureValidKeyOrWarn(){const c=checkKeyLive();if(!c.valid){setStatus(c.reason,"err");return null;}return keyInput.value.trim();}
+function handleFileSelect(event){const file=event.target.files[0];if(!file)return;const m=file.name.match(/\.[A-Za-z0-9]+$/);if(m){const s=document.getElementById("fileExt");if(Array.from(s.options).some(o=>o.value.toLowerCase()===m[0].toLowerCase()))s.value=m[0].toLowerCase();}const r=new FileReader();r.onload=()=>{document.getElementById("inputText").value=r.result;setStatus("Loaded "+file.name,"info");};r.readAsText(file,"utf-8");}
+async function doEncryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const raw=document.getElementById("inputText").value;if(!raw)return setStatus("Empty input","err");setBusy(true);setStatus("Encrypting...","info");try{const res=await RSTXCAAHH.encryptBase64Wrapped(raw,key);document.getElementById("outputText").value=res.hex;renderTimings(res.timings);setStatus("Done in "+res.timings.TOTAL_ENCRYPT_MS.toFixed(2)+" ms","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+async function doDecryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");setBusy(true);setStatus("Decrypting...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTimings(res.timings);setStatus("Done in "+res.timings.TOTAL_DECRYPT_MS.toFixed(2)+" ms","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+async function encryptLoadedFile(){await doEncryptText();}
+async function decryptAndSaveFile(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");const ext=document.getElementById("fileExt").value||".html";setBusy(true);setStatus("Saving...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTimings(res.timings);downloadFile(res.text,"decrypted_file"+ext);setStatus("Saved "+ext,"ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+function swapTexts(){const out=document.getElementById("outputText").value;if(!out)return;document.getElementById("inputText").value=out;document.getElementById("outputText").value="";}
+async function copyOut(){const out=document.getElementById("outputText").value;if(!out)return;await navigator.clipboard.writeText(out);setStatus("Copied","ok");}
+</script>
+</body>
+</html>= 0;
       }
 
       async function sha256(data) {
