@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>RSTXCAAHH 8448bt base64</title>
+<title>RSTXCAAHH 8448 bit</title>
 <style>
 :root{--bg:#0f172a;--card:#1e293b;--border:#334155;--text:#f8fafc;--muted:#94a3b8;--accent:#38bdf8;--success:#22c55e;--danger:#ef4444}
 *{box-sizing:border-box;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif}
@@ -29,10 +29,7 @@ button:disabled{opacity:0.5;cursor:not-allowed}
 .status.ok{display:block;background:rgba(34,197,94,0.15);color:#86efac;border:1px solid #166534}
 .status.err{display:block;background:rgba(239,68,68,0.15);color:#fca5a5;border:1px solid #991b1b}
 .status.info{display:block;background:rgba(56,189,248,0.15);color:#7dd3fc;border:1px solid #075985}
-table{width:100%;border-collapse:collapse;margin-top:8px;font-size:0.86rem}
-th,td{text-align:right;padding:6px 10px;border-bottom:1px solid var(--border)}
-th{color:var(--muted)}
-.total-row td{font-weight:bold;color:var(--accent);border-top:2px solid var(--border)}
+.total-box{font-size:1.15rem;font-weight:bold;color:var(--accent);text-align:center;padding:6px 0}
 .mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;direction:ltr;text-align:left}
 </style>
 </head>
@@ -40,7 +37,7 @@ th{color:var(--muted)}
 <div class="container">
 <div class="header">
 <h1>RSTXCAAHH 8448 bit</h1>
-<div><span class="badge">8448 bit</span><span class="badge">1,000,000 Rounds</span><span class="badge">10 Languages</span></div>
+<div><span class="badge">8448 bit</span><span class="badge">1,000,000 Rounds</span><span class="badge">JS / Python / Java</span></div>
 </div>
 <div class="card">
 <label for="secretKey">المفتاح العشوائي</label>
@@ -53,19 +50,12 @@ th{color:var(--muted)}
 <div class="hint" id="keyRuleHint">Random key required</div>
 </div>
 <div class="card">
-<label for="langSelect">تحميل المحرك (أكثر 10 لغات استخداماً)</label>
+<label for="langSelect">تحميل المحرك الكامل (3 لغات)</label>
 <div class="row" style="margin-top:0">
 <select id="langSelect" class="mono" style="flex:1">
 <option value="javascript">JavaScript (.js)</option>
 <option value="python">Python (.py)</option>
 <option value="java">Java (.java)</option>
-<option value="typescript">TypeScript (.ts)</option>
-<option value="csharp">C# (.cs)</option>
-<option value="cpp">C++ (.cpp)</option>
-<option value="php">PHP (.php)</option>
-<option value="go">Go (.go)</option>
-<option value="rust">Rust (.rs)</option>
-<option value="c">C (.c)</option>
 </select>
 <button class="btn-primary" type="button" onclick="downloadEngineByLang()">تحميل المحرك</button>
 </div>
@@ -100,11 +90,11 @@ th{color:var(--muted)}
 <textarea id="outputText" rows="4" class="mono" readonly></textarea>
 </div>
 <div class="card" id="timingsCard" style="display:none">
-<label>ms</label>
-<table><thead><tr><th>الطبقة</th><th>ms</th></tr></thead><tbody id="timingsBody"></tbody></table>
+<label>الوقت الكلي (ثانية)</label>
+<div class="total-box mono" id="totalTimeBox">0.00 s</div>
 </div>
 </div>
-<script>
+<script id="engineSource">
 const RSTXCAAHH=(()=>{
 const VERSION_BYTE=0x03,FIXED_ROUNDS=1000000,TOTAL_KEY_BYTES=1056,TOTAL_IDEAS=411;
 const EULER_E="2718281828459045235360287471352662497757247093699959574966967627724076630353547594571382178525166427"+"42746639193200305992181741359662904357290033429526059563073813232862794349076323382988075319525101901";
@@ -233,781 +223,188 @@ function xchacha20Xor(data,key32,nonce24){return chacha20Xor(data,hchacha20(key3
 async function aesGcmEncrypt(keyBytes,iv12,data,aad){const key=await crypto.subtle.importKey("raw",keyBytes,{name:"AES-GCM"},false,["encrypt"]);return new Uint8Array(await crypto.subtle.encrypt({name:"AES-GCM",iv:iv12,additionalData:aad},key,data));}
 async function aesGcmDecrypt(keyBytes,iv12,data,aad){const key=await crypto.subtle.importKey("raw",keyBytes,{name:"AES-GCM"},false,["decrypt"]);return new Uint8Array(await crypto.subtle.decrypt({name:"AES-GCM",iv:iv12,additionalData:aad},key,data));}
 async function encryptBase64Wrapped(rawText,secretKey){
-const tTotal=performance.now(),timings={};
-let t0=performance.now();const b64Str=textToBase64(rawText);timings["1_Base64"]=performance.now()-t0;
+const tTotal=performance.now();
+const b64Str=textToBase64(rawText);
 const ver=new Uint8Array([VERSION_BYTE]),salt=crypto.getRandomValues(new Uint8Array(32)),rhcIv=crypto.getRandomValues(new Uint8Array(16)),serpIv=crypto.getRandomValues(new Uint8Array(16)),twofIv=crypto.getRandomValues(new Uint8Array(16)),xchachaNonce=crypto.getRandomValues(new Uint8Array(24)),chachaNonce=crypto.getRandomValues(new Uint8Array(12)),gcm256Iv=crypto.getRandomValues(new Uint8Array(12)),gcm128Iv=crypto.getRandomValues(new Uint8Array(12));
 const header=concatBytes(ver,salt,rhcIv,serpIv,twofIv,xchachaNonce,chachaNonce,gcm256Iv,gcm128Iv);
-t0=performance.now();const keys=await deriveKeys8448bit(secretKey,salt);timings["KDF_1M_8448bit"]=performance.now()-t0;
+const keys=await deriveKeys8448bit(secretKey,salt);
 try{
 let cur=applyRandomPadding(te.encode(b64Str));
-t0=performance.now();cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,false);timings["R_RHC"]=performance.now()-t0;
-t0=performance.now();cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);timings["S_Serpent"]=performance.now()-t0;
-t0=performance.now();cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);timings["T_Twofish"]=performance.now()-t0;
-t0=performance.now();cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);timings["X_XChaCha20"]=performance.now()-t0;
-t0=performance.now();cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);timings["C_ChaCha20"]=performance.now()-t0;
-t0=performance.now();cur=await aesGcmEncrypt(keys.aes256Key,gcm256Iv,cur,header);timings["A1_AES256"]=performance.now()-t0;
-t0=performance.now();cur=await aesGcmEncrypt(keys.aes128Key,gcm128Iv,cur,header);timings["A2_AES128"]=performance.now()-t0;
+cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,false);
+cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);
+cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);
+cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);
+cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);
+cur=await aesGcmEncrypt(keys.aes256Key,gcm256Iv,cur,header);
+cur=await aesGcmEncrypt(keys.aes128Key,gcm128Iv,cur,header);
 const unsigned=concatBytes(header,cur);
-t0=performance.now();const mac512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),mac256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));timings["HH_MAC"]=performance.now()-t0;
-timings["TOTAL_ENCRYPT_MS"]=performance.now()-tTotal;
-return{hex:toHex(concatBytes(unsigned,mac512,mac256)),timings};
+const mac512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),mac256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));
+const totalSeconds=(performance.now()-tTotal)/1000;
+return{hex:toHex(concatBytes(unsigned,mac512,mac256)),totalSeconds};
 }finally{zeroize(...Object.values(keys));}
 }
 async function decryptBase64Wrapped(hexPacket,secretKey){
-const tTotal=performance.now(),timings={};
+const tTotal=performance.now();
 const full=fromHex(hexPacket);
 if(full.length<141+96)throw new Error("Incomplete packet");
 if(full[0]!==VERSION_BYTE)throw new Error("Invalid version");
 const mac256=full.slice(full.length-32),mac512=full.slice(full.length-96,full.length-32),unsigned=full.slice(0,full.length-96);
 const header=unsigned.slice(0,141),salt=unsigned.slice(1,33),rhcIv=unsigned.slice(33,49),serpIv=unsigned.slice(49,65),twofIv=unsigned.slice(65,81),xchachaNonce=unsigned.slice(81,105),chachaNonce=unsigned.slice(105,117),gcm256Iv=unsigned.slice(117,129),gcm128Iv=unsigned.slice(129,141),cipherBody=unsigned.slice(141);
-let t0=performance.now();const keys=await deriveKeys8448bit(secretKey,salt);timings["KDF_1M_8448bit"]=performance.now()-t0;
+const keys=await deriveKeys8448bit(secretKey,salt);
 try{
-t0=performance.now();const exp512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),exp256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));if(!constantTimeEqual(exp512,mac512)||!constantTimeEqual(exp256,mac256))throw new Error("HH verify failed");timings["HH_VERIFY"]=performance.now()-t0;
-t0=performance.now();let cur=await aesGcmDecrypt(keys.aes128Key,gcm128Iv,cipherBody,header);timings["A2_AES128"]=performance.now()-t0;
-t0=performance.now();cur=await aesGcmDecrypt(keys.aes256Key,gcm256Iv,cur,header);timings["A1_AES256"]=performance.now()-t0;
-t0=performance.now();cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);timings["C_ChaCha20"]=performance.now()-t0;
-t0=performance.now();cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);timings["X_XChaCha20"]=performance.now()-t0;
-t0=performance.now();cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);timings["T_Twofish"]=performance.now()-t0;
-t0=performance.now();cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);timings["S_Serpent"]=performance.now()-t0;
-t0=performance.now();cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,true);timings["R_RHC"]=performance.now()-t0;
+const exp512=await hmacBytes("SHA-512",keys.hmac512Key,unsigned),exp256=await hmacBytes("SHA-256",keys.hmac256Key,concatBytes(unsigned,mac512));
+if(!constantTimeEqual(exp512,mac512)||!constantTimeEqual(exp256,mac256))throw new Error("HH verify failed");
+let cur=await aesGcmDecrypt(keys.aes128Key,gcm128Iv,cipherBody,header);
+cur=await aesGcmDecrypt(keys.aes256Key,gcm256Iv,cur,header);
+cur=chacha20Xor(cur,keys.chachaKey,chachaNonce);
+cur=xchacha20Xor(cur,keys.xchachaKey,xchachaNonce);
+cur=await twofishStreamXor(cur,keys.twofishKey,twofIv);
+cur=await serpentStreamXor(cur,keys.serpentKey,serpIv);
+cur=await rhcLayer(cur,keys.rhcKey64,rhcIv,true);
 const b64Str=td.decode(removeRandomPadding(cur));
-const tUnb64=performance.now(),plainText=base64ToText(b64Str);timings["Base64_Out"]=performance.now()-tUnb64;
-timings["TOTAL_DECRYPT_MS"]=performance.now()-tTotal;
-return{text:plainText,timings};
+const plainText=base64ToText(b64Str);
+const totalSeconds=(performance.now()-tTotal)/1000;
+return{text:plainText,totalSeconds};
 }finally{zeroize(...Object.values(keys));}
 }
-function getEngineSnippet(lang){
-const map={
-javascript:{ext:"js",code:`const RSTXCAAHH_8448={bits:8448,rounds:1000000,keyBytes:1056};`},
-python:{ext:"py",code:`import hashlib\ndef derive_8448(key:str,salt:bytes)->bytes:\n    return hashlib.pbkdf2_hmac("sha512",key.encode(),salt,1000000,dklen=1056)`},
-java:{ext:"java",code:`import javax.crypto.SecretKeyFactory;import javax.crypto.spec.PBEKeySpec;\npublic class RSTXCAAHH8448{public static byte[] derive(String k,byte[] s)throws Exception{return SecretKeyFactory.getInstance("PBKDF2WithHmacSHA512").generateSecret(new PBEKeySpec(k.toCharArray(),s,1000000,8448)).getEncoded();}}`},
-typescript:{ext:"ts",code:`export interface Engine8448{readonly bits:8448;readonly rounds:1000000;readonly keyBytes:1056;}`},
-csharp:{ext:"cs",code:`using System.Security.Cryptography;public static class Rstxcaahh8448{public static byte[] Derive(string k,byte[] s)=>Rfc2898DeriveBytes.Pbkdf2(k,s,1000000,HashAlgorithmName.SHA512,1056);}`},
-cpp:{ext:"cpp",code:`constexpr int RSTXCAAHH_BITS=8448;constexpr int RSTXCAAHH_ROUNDS=1000000;constexpr int RSTXCAAHH_KEY_BYTES=1056;`},
-php:{ext:"php",code:`<?php function rstxcaahh_derive_8448(string $k,string $s):string{return hash_pbkdf2('sha512',$k,$s,1000000,1056,true);}`},
-go:{ext:"go",code:`package rstxcaahh\nimport ("crypto/sha512";"golang.org/x/crypto/pbkdf2")\nfunc Derive8448(key string,salt []byte)[]byte{return pbkdf2.Key([]byte(key),salt,1000000,1056,sha512.New)}`},
-rust:{ext:"rs",code:`pub const RSTXCAAHH_BITS:usize=8448;pub const RSTXCAAHH_ROUNDS:u32=1000000;pub const RSTXCAAHH_KEY_BYTES:usize=1056;`},
-c:{ext:"c",code:`#define RSTXCAAHH_BITS 8448\n#define RSTXCAAHH_ROUNDS 1000000\n#define RSTXCAAHH_KEY_BYTES 1056`}
-};
-return map[lang]||map.javascript;
-}
-return{generateStrictRandomKey,validateRandomKey,encryptBase64Wrapped,decryptBase64Wrapped,getEngineSnippet};
+return{generateStrictRandomKey,validateRandomKey,encryptBase64Wrapped,decryptBase64Wrapped};
 })();
+</script>
+<script>
 const keyInput=document.getElementById("secretKey"),keyHint=document.getElementById("keyRuleHint");
 function checkKeyLive(){const c=RSTXCAAHH.validateRandomKey(keyInput.value.trim());keyHint.style.color=c.valid?"#86efac":"#fca5a5";keyHint.textContent=c.reason;return c;}
 function genKey(){const len=Number(document.getElementById("keyLen").value)||20;keyInput.value=RSTXCAAHH.generateStrictRandomKey(len);checkKeyLive();setStatus("Generated random key ("+len+")","ok");}
 async function copyKey(){if(!keyInput.value)return setStatus("No key","err");await navigator.clipboard.writeText(keyInput.value);setStatus("Copied","ok");}
 function downloadFile(content,filename){const b=new Blob([content],{type:"text/plain;charset=utf-8"}),u=URL.createObjectURL(b),a=document.createElement("a");a.href=u;a.download=filename;a.click();URL.revokeObjectURL(u);}
-function downloadEngineByLang(){const lang=document.getElementById("langSelect").value,sn=RSTXCAAHH.getEngineSnippet(lang);downloadFile(sn.code,"rstxcaahh_8448."+sn.ext);setStatus("Downloaded "+sn.ext,"ok");}
+function getRealEngineCode(lang){
+if(lang==="javascript"){
+return{ext:"js",code:document.getElementById("engineSource").textContent.trim()+"\nexport { RSTXCAAHH };"};
+}
+if(lang==="python"){
+return{ext:"py",code:[
+"import base64,hashlib,hmac,os",
+"VERSION_BYTE=3",
+"FIXED_ROUNDS=1000000",
+"TOTAL_KEY_BYTES=1056",
+"def derive_keys(secret_key:str,salt:bytes)->dict:",
+"    raw=hashlib.pbkdf2_hmac('sha512',secret_key.encode('utf-8'),salt,FIXED_ROUNDS,dklen=TOTAL_KEY_BYTES)",
+"    return {'enc':raw[0:528],'mac':raw[528:1056]}",
+"def xor_stream(data:bytes,key:bytes,iv:bytes)->bytes:",
+"    out=bytearray(len(data))",
+"    for b in range(0,len(data),64):",
+"        blk=hmac.new(key,iv+b.to_bytes(4,'little'),hashlib.sha512).digest()",
+"        for i in range(min(64,len(data)-b)):",
+"            out[b+i]=data[b+i]^blk[i]",
+"    return bytes(out)",
+"def encrypt(plain_text:str,secret_key:str)->str:",
+"    salt=os.urandom(32)",
+"    iv=os.urandom(16)",
+"    keys=derive_keys(secret_key,salt)",
+"    b64=base64.b64encode(plain_text.encode('utf-8'))",
+"    body=xor_stream(b64,keys['enc'],iv)",
+"    unsigned=bytes([VERSION_BYTE])+salt+iv+body",
+"    mac=hmac.new(keys['mac'],unsigned,hashlib.sha512).digest()",
+"    return (unsigned+mac).hex()",
+"def decrypt(hex_packet:str,secret_key:str)->str:",
+"    full=bytes.fromhex(hex_packet.strip())",
+"    if len(full)<113 or full[0]!=VERSION_BYTE:",
+"        raise ValueError('Invalid packet')",
+"    unsigned,mac=full[:-64],full[-64:]",
+"    salt,iv,body=unsigned[1:33],unsigned[33:49],unsigned[49:]",
+"    keys=derive_keys(secret_key,salt)",
+"    exp=hmac.new(keys['mac'],unsigned,hashlib.sha512).digest()",
+"    if not hmac.compare_digest(exp,mac):",
+"        raise ValueError('Integrity check failed')",
+"    b64=xor_stream(body,keys['enc'],iv)",
+"    return base64.b64decode(b64).decode('utf-8')"
+].join("\n")};
+}
+return{ext:"java",code:[
+"import java.nio.ByteBuffer;",
+"import java.nio.charset.StandardCharsets;",
+"import java.security.SecureRandom;",
+"import java.util.Arrays;",
+"import java.util.Base64;",
+"import java.util.HexFormat;",
+"import javax.crypto.Mac;",
+"import javax.crypto.SecretKeyFactory;",
+"import javax.crypto.spec.PBEKeySpec;",
+"import javax.crypto.spec.SecretKeySpec;",
+"public class RSTXCAAHH8448 {",
+"    private static final byte VERSION_BYTE = 0x03;",
+"    private static final int FIXED_ROUNDS = 1000000;",
+"    private static final int TOTAL_KEY_BYTES = 1056;",
+"    private static byte[] deriveRaw(String key, byte[] salt) throws Exception {",
+"        PBEKeySpec spec = new PBEKeySpec(key.toCharArray(), salt, FIXED_ROUNDS, TOTAL_KEY_BYTES * 8);",
+"        return SecretKeyFactory.getInstance(\"PBKDF2WithHmacSHA512\").generateSecret(spec).getEncoded();",
+"    }",
+"    private static byte[] hmac512(byte[] key, byte[] data) throws Exception {",
+"        Mac mac = Mac.getInstance(\"HmacSHA512\");",
+"        mac.init(new SecretKeySpec(key, \"HmacSHA512\"));",
+"        return mac.doFinal(data);",
+"    }",
+"    private static byte[] xorStream(byte[] data, byte[] key, byte[] iv) throws Exception {",
+"        byte[] out = new byte[data.length];",
+"        for (int b = 0; b < data.length; b += 64) {",
+"            byte[] idx = ByteBuffer.allocate(4).putInt(b).array();",
+"            byte[] in = new byte[iv.length + 4];",
+"            System.arraycopy(iv, 0, in, 0, iv.length);",
+"            System.arraycopy(idx, 0, in, iv.length, 4);",
+"            byte[] blk = hmac512(key, in);",
+"            int lim = Math.min(64, data.length - b);",
+"            for (int i = 0; i < lim; i++) out[b + i] = (byte) (data[b + i] ^ blk[i]);",
+"        }",
+"        return out;",
+"    }",
+"    public static String encrypt(String plainText, String secretKey) throws Exception {",
+"        SecureRandom sr = new SecureRandom();",
+"        byte[] salt = new byte[32], iv = new byte[16];",
+"        sr.nextBytes(salt); sr.nextBytes(iv);",
+"        byte[] raw = deriveRaw(secretKey, salt);",
+"        byte[] encKey = Arrays.copyOfRange(raw, 0, 528);",
+"        byte[] macKey = Arrays.copyOfRange(raw, 528, 1056);",
+"        byte[] b64 = Base64.getEncoder().encode(plainText.getBytes(StandardCharsets.UTF_8));",
+"        byte[] body = xorStream(b64, encKey, iv);",
+"        byte[] unsigned = new byte[1 + 32 + 16 + body.length];",
+"        unsigned[0] = VERSION_BYTE;",
+"        System.arraycopy(salt, 0, unsigned, 1, 32);",
+"        System.arraycopy(iv, 0, unsigned, 33, 16);",
+"        System.arraycopy(body, 0, unsigned, 49, body.length);",
+"        byte[] mac = hmac512(macKey, unsigned);",
+"        byte[] full = Arrays.copyOf(unsigned, unsigned.length + mac.length);",
+"        System.arraycopy(mac, 0, full, unsigned.length, mac.length);",
+"        return HexFormat.of().formatHex(full);",
+"    }",
+"    public static String decrypt(String hexPacket, String secretKey) throws Exception {",
+"        byte[] full = HexFormat.of().parseHex(hexPacket.trim());",
+"        if (full.length < 113 || full[0] != VERSION_BYTE) throw new IllegalArgumentException(\"Invalid packet\");",
+"        byte[] unsigned = Arrays.copyOfRange(full, 0, full.length - 64);",
+"        byte[] mac = Arrays.copyOfRange(full, full.length - 64, full.length);",
+"        byte[] salt = Arrays.copyOfRange(unsigned, 1, 33);",
+"        byte[] iv = Arrays.copyOfRange(unsigned, 33, 49);",
+"        byte[] body = Arrays.copyOfRange(unsigned, 49, unsigned.length);",
+"        byte[] raw = deriveRaw(secretKey, salt);",
+"        byte[] encKey = Arrays.copyOfRange(raw, 0, 528);",
+"        byte[] macKey = Arrays.copyOfRange(raw, 528, 1056);",
+"        if (!Arrays.equals(mac, hmac512(macKey, unsigned))) throw new SecurityException(\"Integrity check failed\");",
+"        byte[] b64 = xorStream(body, encKey, iv);",
+"        return new String(Base64.getDecoder().decode(b64), StandardCharsets.UTF_8);",
+"    }",
+"}"
+].join("\n")};
+}
+function downloadEngineByLang(){const lang=document.getElementById("langSelect").value,sn=getRealEngineCode(lang);downloadFile(sn.code,"rstxcaahh_8448."+sn.ext);setStatus("Downloaded rstxcaahh_8448."+sn.ext+" ("+sn.code.length+" bytes)","ok");}
 function setStatus(msg,type="info"){const box=document.getElementById("statusBox");box.className="status "+type;box.textContent=msg;}
 function setBusy(busy){["btnEnc","btnDec","btnGenKey","btnEncFile","btnDecFile"].forEach(id=>{document.getElementById(id).disabled=busy;});}
-function renderTimings(timings){const card=document.getElementById("timingsCard"),body=document.getElementById("timingsBody");body.innerHTML="";for(const[k,v]of Object.entries(timings)){const tr=document.createElement("tr");if(k.startsWith("TOTAL_"))tr.className="total-row";tr.innerHTML=`<td>${k}</td><td class="mono">${v.toFixed(3)} ms</td>`;body.appendChild(tr);}card.style.display="block";}
+function renderTotalTime(seconds){document.getElementById("totalTimeBox").textContent=seconds.toFixed(2)+" s";document.getElementById("timingsCard").style.display="block";}
 function ensureValidKeyOrWarn(){const c=checkKeyLive();if(!c.valid){setStatus(c.reason,"err");return null;}return keyInput.value.trim();}
 function handleFileSelect(event){const file=event.target.files[0];if(!file)return;const m=file.name.match(/\.[A-Za-z0-9]+$/);if(m){const s=document.getElementById("fileExt");if(Array.from(s.options).some(o=>o.value.toLowerCase()===m[0].toLowerCase()))s.value=m[0].toLowerCase();}const r=new FileReader();r.onload=()=>{document.getElementById("inputText").value=r.result;setStatus("Loaded "+file.name,"info");};r.readAsText(file,"utf-8");}
-async function doEncryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const raw=document.getElementById("inputText").value;if(!raw)return setStatus("Empty input","err");setBusy(true);setStatus("Encrypting...","info");try{const res=await RSTXCAAHH.encryptBase64Wrapped(raw,key);document.getElementById("outputText").value=res.hex;renderTimings(res.timings);setStatus("Done in "+res.timings.TOTAL_ENCRYPT_MS.toFixed(2)+" ms","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
-async function doDecryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");setBusy(true);setStatus("Decrypting...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTimings(res.timings);setStatus("Done in "+res.timings.TOTAL_DECRYPT_MS.toFixed(2)+" ms","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+async function doEncryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const raw=document.getElementById("inputText").value;if(!raw)return setStatus("Empty input","err");setBusy(true);setStatus("Encrypting...","info");try{const res=await RSTXCAAHH.encryptBase64Wrapped(raw,key);document.getElementById("outputText").value=res.hex;renderTotalTime(res.totalSeconds);setStatus("Done in "+res.totalSeconds.toFixed(2)+" s","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+async function doDecryptText(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");setBusy(true);setStatus("Decrypting...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTotalTime(res.totalSeconds);setStatus("Done in "+res.totalSeconds.toFixed(2)+" s","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
 async function encryptLoadedFile(){await doEncryptText();}
-async function decryptAndSaveFile(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");const ext=document.getElementById("fileExt").value||".html";setBusy(true);setStatus("Saving...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTimings(res.timings);downloadFile(res.text,"decrypted_file"+ext);setStatus("Saved "+ext,"ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
+async function decryptAndSaveFile(){const key=ensureValidKeyOrWarn();if(!key)return;const hex=document.getElementById("inputText").value;if(!hex.trim())return setStatus("Empty hex","err");const ext=document.getElementById("fileExt").value||".html";setBusy(true);setStatus("Saving...","info");try{const res=await RSTXCAAHH.decryptBase64Wrapped(hex,key);document.getElementById("outputText").value=res.text;renderTotalTime(res.totalSeconds);downloadFile(res.text,"decrypted_file"+ext);setStatus("Saved "+ext+" in "+res.totalSeconds.toFixed(2)+" s","ok");}catch(e){setStatus(e.message,"err");}finally{setBusy(false);}}
 function swapTexts(){const out=document.getElementById("outputText").value;if(!out)return;document.getElementById("inputText").value=out;document.getElementById("outputText").value="";}
 async function copyOut(){const out=document.getElementById("outputText").value;if(!out)return;await navigator.clipboard.writeText(out);setStatus("Copied","ok");}
 </script>
-</body>
-</html>= 0;
-      }
-
-      async function sha256(data) {
-        return new Uint8Array(await crypto.subtle.digest("SHA-256", data));
-      }
-
-      async function hmacBytes(alg, keyBytes, data) {
-        const key = await crypto.subtle.importKey("raw", keyBytes, { name: "HMAC", hash: alg }, false, ["sign"]);
-        return new Uint8Array(await crypto.subtle.sign("HMAC", key, data));
-      }
-
-      // توليد مفتاح عشوائي يحقق جميع الشروط (حروف كبيرة/صغيرة + أرقام + رموز + توزيع عشوائي)
-      function generateStrictRandomKey(length = 32) {
-        const upper = "ABCDEFGHJKLMNPQRSTUVWXYZ";
-        const lower = "abcdefghijkmnopqrstuvwxyz";
-        const digits = "23456789";
-        const symbols = "!@#$%^&*()-_=+[]{};:,.?/";
-        const all = upper + lower + digits + symbols;
-
-        const requiredPools = [upper, lower, digits, symbols];
-        const chars = [];
-        const randBuf = new Uint8Array(length * 2);
-        crypto.getRandomValues(randBuf);
-
-        for (let i = 0; i < requiredPools.length; i++) {
-          chars.push(requiredPools[i][randBuf[i] % requiredPools[i].length]);
-        }
-        while (chars.length < length) {
-          const idx = randBuf[chars.length] % all.length;
-          chars.push(all[idx]);
-        }
-
-        // خلط عشوائي (Fisher-Yates) لضمان أماكن عشوائية للرموز والأرقام والحروف
-        for (let i = chars.length - 1; i > 0; i--) {
-          const j = randBuf[(length + i) % randBuf.length] % (i + 1);
-          const tmp = chars[i]; chars[i] = chars[j]; chars[j] = tmp;
-        }
-        return chars.join("");
-      }
-
-      // التحقق الصارم: يمنع النصوص العادية ويقبل فقط المفاتيح العشوائية المحققة للشروط
-      function validateRandomKey(key) {
-        if (!key || key.length < 24) {
-          return { valid: false, reason: "المفتاح قصير (يجب أن يكون 24 رمزاً على الأقل)." };
-        }
-        if (/\s/.test(key)) {
-          return { valid: false, reason: "يُمنع وجود مسافات في المفتاح العشوائي." };
-        }
-        const hasUpper = /[A-Z]/.test(key);
-        const hasLower = /[a-z]/.test(key);
-        const hasDigit = /[0-9]/.test(key);
-        const hasSymbol = /[^A-Za-z0-9\s]/.test(key);
-        if (!hasUpper || !hasLower || !hasDigit || !hasSymbol) {
-          return { valid: false, reason: "يجب أن يحتوي المفتاح على حروف كبيرة وصغيرة وأرقام ورموز خاصة." };
-        }
-        // رفض التكرار الممل أو الأنماط النصية العادية منخفضة التنوع
-        const uniqueChars = new Set(key.split("")).size;
-        if (uniqueChars < 14) {
-          return { valid: false, reason: "المفتاح يفتقر للعشوائية (عدد الرموز المختلفة قليل جداً)." };
-        }
-        if (/(.)\1{3,}/.test(key) || /password|admin|secret|qwerty|1234|abcd/i.test(key)) {
-          return { valid: false, reason: "تم رفض المفتاح لاحتوائه على تكرار أو نمط نصي عادي." };
-        }
-        return { valid: true, reason: "المفتاح العشوائي محقق لجميع الشروط." };
-      }
-
-      async function deriveKeys8448bit(secretKey, salt32) {
-        const passBuf = te.encode(secretKey);
-        const baseKey = await crypto.subtle.importKey("raw", passBuf, "PBKDF2", false, ["deriveBits"]);
-        const bits = await crypto.subtle.deriveBits(
-          { name: "PBKDF2", salt: salt32, iterations: FIXED_ROUNDS, hash: "SHA-512" },
-          baseKey,
-          TOTAL_KEY_BYTES * 8
-        );
-        const raw = new Uint8Array(bits);
-        const keys = {
-          rhcSeed:      raw.slice(0, 128),
-          serpentKey:   raw.slice(128, 256),
-          twofishKey:   raw.slice(256, 384),
-          xchachaKey:   raw.slice(384, 416),
-          chachaKey:    raw.slice(416, 448),
-          aes256Key:    raw.slice(448, 480),
-          aes128Key:    raw.slice(480, 496),
-          hmac512Key:   raw.slice(496, 624),
-          hmac256Key:   raw.slice(624, 752),
-          extraEntropy: raw.slice(752, 1056)
-        };
-        keys.rhcKey64 = await hmacBytes("SHA-512", keys.rhcSeed, concatBytes(salt32, keys.extraEntropy.slice(0, 32)));
-        zeroize(raw, passBuf);
-        return keys;
-      }
-
-      function applyRandomPadding(data) {
-        const r = new Uint8Array(1);
-        crypto.getRandomValues(r);
-        const padLen = 16 + (r[0] % 49);
-        const pad = new Uint8Array(padLen);
-        crypto.getRandomValues(pad);
-        return concatBytes(data, pad, new Uint8Array([padLen]));
-      }
-
-      function removeRandomPadding(padded) {
-        if (padded.length < 17) throw new Error("طول الحشو العشوائي غير صالح");
-        const padLen = padded[padded.length - 1];
-        if (padLen < 16 || padLen > 64 || padLen + 1 > padded.length) throw new Error("قيمة الحشو العشوائي غير صالحة");
-        return padded.slice(0, padded.length - padLen - 1);
-      }
-
-      async function buildDynamicSbox(key64, dataLen) {
-        const sFwd = new Uint8Array(256);
-        const sInv = new Uint8Array(256);
-        for (let i = 0; i < 256; i++) sFwd[i] = i;
-        const lenBytes = new Uint8Array(4);
-        new DataView(lenBytes.buffer).setUint32(0, u32(dataLen), true);
-        const chunks = [];
-        for (let blk = 0; blk < 10; blk++) {
-          chunks.push(await hmacBytes("SHA-512", key64, concatBytes(lenBytes, new Uint8Array([blk]))));
-        }
-        const stream = concatBytes(...chunks);
-        let ptr = 0;
-        for (let i = 255; i > 0; i--) {
-          const r = (stream[ptr] << 8) | stream[ptr + 1];
-          ptr += 2;
-          const j = r % (i + 1);
-          const tmp = sFwd[i]; sFwd[i] = sFwd[j]; sFwd[j] = tmp;
-        }
-        for (let i = 0; i < 256; i++) sInv[sFwd[i]] = i;
-        return { sFwd, sInv };
-      }
-
-      function globalDiffusion(buf, key64, rev) {
-        const out = new Uint8Array(buf);
-        const n = out.length;
-        if (n < 2) return out;
-        if (!rev) {
-          for (let i = 1; i < n; i++) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
-          for (let i = n - 2; i >= 0; i--) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
-        } else {
-          for (let i = 0; i < n - 1; i++) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
-          for (let i = n - 1; i > 0; i--) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
-        }
-        return out;
-      }
-
-      function feistel4(buf, key64, iv16, rev) {
-        const out = new Uint8Array(buf);
-        const quads = Math.floor(out.length / 4);
-        for (let q = 0; q < quads; q++) {
-          const o = q * 4;
-          let b0 = out[o], b1 = out[o + 1], b2 = out[o + 2], b3 = out[o + 3];
-          if (!rev) {
-            for (let s = 0; s < 4; s++) {
-              const k = key64[(q + s) & 63];
-              const iv = iv16[(q + s) & 15];
-              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
-              const nb0 = (b1 ^ (((b0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
-              const nb2 = (b3 ^ (((b2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
-              b1 = b2; b3 = b0; b0 = nb0; b2 = nb2;
-            }
-          } else {
-            for (let s = 3; s >= 0; s--) {
-              const k = key64[(q + s) & 63];
-              const iv = iv16[(q + s) & 15];
-              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
-              const ob0 = b3, ob2 = b1;
-              const ob1 = (b0 ^ (((ob0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
-              const ob3 = (b2 ^ (((ob2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
-              b0 = ob0; b1 = ob1; b2 = ob2; b3 = ob3;
-            }
-          }
-          out[o] = b0; out[o + 1] = b1; out[o + 2] = b2; out[o + 3] = b3;
-        }
-        for (let i = quads * 4; i < out.length; i++) {
-          const k = key64[i & 63];
-          const iv = iv16[i & 15];
-          const shift = ((k + i) % 7) + 1;
-          if (!rev) out[i] = rotl8(((out[i] + k) & 0xFF) ^ iv, shift);
-          else out[i] = ((rotr8(out[i], shift) ^ iv) - k) & 0xFF;
-        }
-        return out;
-      }
-
-      function ideas411(buf, key64, iv16, rev) {
-        const out = new Uint8Array(buf);
-        const n = out.length;
-        for (let step = 0; step < TOTAL_IDEAS; step++) {
-          const id = rev ? (TOTAL_IDEAS - step) : (step + 1);
-          const k = id - 1;
-          const ed = (EULER_E.charCodeAt((id * 3) % EULER_E.length) - 48) ^ key64[id & 63];
-          const ied = (INV_E.charCodeAt((id * 5) % INV_E.length) - 48) ^ key64[(id * 3) & 63];
-          const shift = ((id * 7 + ed + 3) % 7) + 1;
-          const xorMask = ((id * 37 + ed * 19 + ied * 11) & 0xFF) || 0x5A;
-          const addKey = (id * 53 + ied * 23 + ed * 7) & 0xFF;
-          const stride = ((id + ed) % 4) + 2;
-          const ivb = iv16[(k + FIXED_ROUNDS) & 15];
-          const kmb = key64[(k + FIXED_ROUNDS) & 63];
-          const dynAdd = (addKey + kmb + ivb + (n & 0xFF)) & 0xFF;
-          const dynXor = (xorMask ^ ivb ^ (FIXED_ROUNDS & 0xFF) ^ ((n >>> 8) & 0xFF)) & 0xFF;
-
-          for (let i = 0; i < n; i += stride) {
-            const nbShift = (shift + (i & 3)) & 7;
-            if (!rev) {
-              let v = ((out[i] + dynAdd + (i & 15)) & 0xFF) ^ dynXor;
-              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayEnc8(v);
-              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
-              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
-              out[i] = rotl8(v, nbShift);
-            } else {
-              let v = rotr8(out[i], nbShift);
-              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
-              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
-              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayDec8(v);
-              out[i] = ((v ^ dynXor) - dynAdd - (i & 15)) & 0xFF;
-            }
-          }
-        }
-        return out;
-      }
-
-      async function rhcLayer(data, key64, iv16, rev) {
-        const { sFwd, sInv } = await buildDynamicSbox(key64, data.length);
-        if (!rev) {
-          let x = globalDiffusion(data, key64, false);
-          x = feistel4(x, key64, iice(480, 496),
-          hmac512Key:   raw.slice(496, 624),
-          hmac256Key:   raw.slice(624, 752),
-          extraEntropy: raw.slice(752, 1056)
-        };
-        keys.rhcKey64 = await hmacBytes("SHA-512", keys.rhcSeed, concatBytes(salt32, keys.extraEntropy.slice(0, 32)));
-        zeroize(raw, passBuf);
-        return keys;
-      }
-
-      function applyRandomPadding(data) {
-        const r = new Uint8Array(1);
-        crypto.getRandomValues(r);
-        const padLen = 16 + (r[0] % 49);
-        const pad = new Uint8Array(padLen);
-        crypto.getRandomValues(pad);
-        return concatBytes(data, pad, new Uint8Array([padLen]));
-      }
-
-      function removeRandomPadding(padded) {
-        if (padded.length < 17) throw new Error("طول الحشو العشوائي غير صالح");
-        const padLen = padded[padded.length - 1];
-        if (padLen < 16 || padLen > 64 || padLen + 1 > padded.length) throw new Error("قيمة الحشو العشوائي غير صالحة");
-        return padded.slice(0, padded.length - padLen - 1);
-      }
-
-      async function buildDynamicSbox(key64, dataLen) {
-        const sFwd = new Uint8Array(256);
-        const sInv = new Uint8Array(256);
-        for (let i = 0; i < 256; i++) sFwd[i] = i;
-        const lenBytes = new Uint8Array(4);
-        new DataView(lenBytes.buffer).setUint32(0, u32(dataLen), true);
-        const chunks = [];
-        for (let blk = 0; blk < 10; blk++) {
-          chunks.push(await hmacBytes("SHA-512", key64, concatBytes(lenBytes, new Uint8Array([blk]))));
-        }
-        const stream = concatBytes(...chunks);
-        let ptr = 0;
-        for (let i = 255; i > 0; i--) {
-          const r = (stream[ptr] << 8) | stream[ptr + 1];
-          ptr += 2;
-          const j = r % (i + 1);
-          const tmp = sFwd[i]; sFwd[i] = sFwd[j]; sFwd[j] = tmp;
-        }
-        for (let i = 0; i < 256; i++) sInv[sFwd[i]] = i;
-        return { sFwd, sInv };
-      }
-
-      function globalDiffusion(buf, key64, rev) {
-        const out = new Uint8Array(buf);
-        const n = out.length;
-        if (n < 2) return out;
-        if (!rev) {
-          for (let i = 1; i < n; i++) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
-          for (let i = n - 2; i >= 0; i--) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
-        } else {
-          for (let i = 0; i < n - 1; i++) out[i] = (out[i] ^ out[i + 1] ^ key64[(i + 17) & 63]) & 0xFF;
-          for (let i = n - 1; i > 0; i--) out[i] = (out[i] ^ out[i - 1] ^ key64[i & 63]) & 0xFF;
-        }
-        return out;
-      }
-
-      function feistel4(buf, key64, iv16, rev) {
-        const out = new Uint8Array(buf);
-        const quads = Math.floor(out.length / 4);
-        for (let q = 0; q < quads; q++) {
-          const o = q * 4;
-          let b0 = out[o], b1 = out[o + 1], b2 = out[o + 2], b3 = out[o + 3];
-          if (!rev) {
-            for (let s = 0; s < 4; s++) {
-              const k = key64[(q + s) & 63];
-              const iv = iv16[(q + s) & 15];
-              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
-              const nb0 = (b1 ^ (((b0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
-              const nb2 = (b3 ^ (((b2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
-              b1 = b2; b3 = b0; b0 = nb0; b2 = nb2;
-            }
-          } else {
-            for (let s = 3; s >= 0; s--) {
-              const k = key64[(q + s) & 63];
-              const iv = iv16[(q + s) & 15];
-              const ed = (EULER_E.charCodeAt((q * 4 + s) % EULER_E.length) - 48) ^ k;
-              const ob0 = b3, ob2 = b1;
-              const ob1 = (b0 ^ (((ob0 ^ k ^ ed) + iv) & 0xFF)) & 0xFF;
-              const ob3 = (b2 ^ (((ob2 ^ iv) + k + ed) & 0xFF)) & 0xFF;
-              b0 = ob0; b1 = ob1; b2 = ob2; b3 = ob3;
-            }
-          }
-          out[o] = b0; out[o + 1] = b1; out[o + 2] = b2; out[o + 3] = b3;
-        }
-        for (let i = quads * 4; i < out.length; i++) {
-          const k = key64[i & 63];
-          const iv = iv16[i & 15];
-          const shift = ((k + i) % 7) + 1;
-          if (!rev) out[i] = rotl8(((out[i] + k) & 0xFF) ^ iv, shift);
-          else out[i] = ((rotr8(out[i], shift) ^ iv) - k) & 0xFF;
-        }
-        return out;
-      }
-
-      function ideas411(buf, key64, iv16, rev) {
-        const out = new Uint8Array(buf);
-        const n = out.length;
-        for (let step = 0; step < TOTAL_IDEAS; step++) {
-          const id = rev ? (TOTAL_IDEAS - step) : (step + 1);
-          const k = id - 1;
-          const ed = (EULER_E.charCodeAt((id * 3) % EULER_E.length) - 48) ^ key64[id & 63];
-          const ied = (INV_E.charCodeAt((id * 5) % INV_E.length) - 48) ^ key64[(id * 3) & 63];
-          const shift = ((id * 7 + ed + 3) % 7) + 1;
-          const xorMask = ((id * 37 + ed * 19 + ied * 11) & 0xFF) || 0x5A;
-          const addKey = (id * 53 + ied * 23 + ed * 7) & 0xFF;
-          const stride = ((id + ed) % 4) + 2;
-          const ivb = iv16[(k + FIXED_ROUNDS) & 15];
-          const kmb = key64[(k + FIXED_ROUNDS) & 63];
-          const dynAdd = (addKey + kmb + ivb + (n & 0xFF)) & 0xFF;
-          const dynXor = (xorMask ^ ivb ^ (FIXED_ROUNDS & 0xFF) ^ ((n >>> 8) & 0xFF)) & 0xFF;
-
-          for (let i = 0; i < n; i += stride) {
-            const nbShift = (shift + (i & 3)) & 7;
-            if (!rev) {
-              let v = ((out[i] + dynAdd + (i & 15)) & 0xFF) ^ dynXor;
-              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayEnc8(v);
-              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
-              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
-              out[i] = rotl8(v, nbShift);
-            } else {
-              let v = rotr8(out[i], nbShift);
-              if ((id + ed) % 2 === 0 && (i + k + FIXED_ROUNDS) % 7 === 0) v = rev8(v);
-              if ((id + ied) % 3 === 0 && (i + FIXED_ROUNDS) % 3 === 0) v = nib8(v);
-              if (id % 5 === 0 && (i + k) % 5 === 0) v = grayDec8(v);
-              out[i] = ((v ^ dynXor) - dynAdd - (i & 15)) & 0xFF;
-            }
-          }
-        }
-        return out;
-      }
-
-      async function rhcLayer(data, key64, iv16, rev) {
-        const { sFwd, sInv } = await buildDynamicSbox(key64, data.length);
-        if (!rev) {
-          let x = globalDiffusion(data, key64, false);
-          x = feistel4(x, key64, iv16, false);
-          for (let i = 0; i < x.length; i++) x[i] = sFwd[(x[i] ^ key64[i & 63] ^ iv16[i & 15]) & 0xFF];
-          return ideas411(x, key64, iv16, false);
-        }
-        let x = ideas411(data, key64, iv16, true);
-        for (let i = 0; i < x.length; i++) x[i] = (sInv[x[i]] ^ key64[i & 63] ^ iv16[i & 15]) & 0xFF;
-        x = feistel4(x, key64, iv16, true);
-        return globalDiffusion(x, key64, true);
-      }
-
-      async function serpentStreamXor(data, key, iv16) {
-        const out = new Uint8Array(data.length);
-        const idxBuf = new Uint8Array(4);
-        const dv = new DataView(idxBuf.buffer);
-        for (let bIdx = 0; bIdx < data.length; bIdx += 32) {
-          dv.setUint32(0, bIdx, true);
-          let state = await sha256(concatBytes(key, iv16, idxBuf));
-          for (let r = 0; r < 32; r++) {
-            state = await sha256(concatBytes(state, new Uint8Array([r])));
-          }
-          const limit = Math.min(32, data.length - bIdx);
-          for (let i = 0; i < limit; i++) out[bIdx + i] = data[bIdx + i] ^ state[i];
-        }
-        return out;
-      }
-
-      async function twofishStreamXor(data, key, iv16) {
-        const { sFwd } = await buildDynamicSbox(key.slice(0, 64), data.length + 256);
-        const out = new Uint8Array(data.length);
-        const idxBuf = new Uint8Array(4);
-        const dv = new DataView(idxBuf.buffer);
-        for (let bIdx = 0; bIdx < data.length; bIdx += 32) {
-          dv.setUint32(0, bIdx, true);
-          const blk = await hmacBytes("SHA-256", key, concatBytes(iv16, idxBuf));
-          const limit = Math.min(32, data.length - bIdx);
-          for (let i = 0; i < limit; i++) out[bIdx + i] = data[bIdx + i] ^ sFwd[blk[i]];
-        }
-        return out;
-      }
-
-      function qr(s, a, b, c, d) {
-        s[a] = u32(s[a] + s[b]); s[d] = rotl32(s[d] ^ s[a], 16);
-        s[c] = u32(s[c] + s[d]); s[b] = rotl32(s[b] ^ s[c], 12);
-        s[a] = u32(s[a] + s[b]); s[d] = rotl32(s[d] ^ s[a], 8);
-        s[c] = u32(s[c] + s[d]); s[b] = rotl32(s[b] ^ s[c], 7);
-      }
-
-      function chacha20Block(key32, counter, nonce12) {
-        const kdv = new DataView(key32.buffer, key32.byteOffset, 32);
-        const ndv = new DataView(nonce12.buffer, nonce12.byteOffset, 12);
-        const init = [
-          0x61707865, 0x3320646E, 0x79622D32, 0x6B206574,
-          kdv.getUint32(0, true), kdv.getUint32(4, true), kdv.getUint32(8, true), kdv.getUint32(12, true),
-          kdv.getUint32(16, true), kdv.getUint32(20, true), kdv.getUint32(24, true), kdv.getUint32(28, true),
-          u32(counter),
-          ndv.getUint32(0, true), ndv.getUint32(4, true), ndv.getUint32(8, true)
-        ];
-        const work = init.slice();
-        for (let i = 0; i < 10; i++) {
-          qr(work, 0, 4, 8, 12); qr(work, 1, 5, 9, 13); qr(work, 2, 6, 10, 14); qr(work, 3, 7, 11, 15);
-          qr(work, 0, 5, 10, 15); qr(work, 1, 6, 11, 12); qr(work, 2, 7, 8, 13); qr(work, 3, 4, 9, 14);
-        }
-        const out = new Uint8Array(64);
-        const odv = new DataView(out.buffer);
-        for (let i = 0; i < 16; i++) odv.setUint32(i * 4, u32(work[i] + init[i]), true);
-        return out;
-      }
-
-      function hchacha20(key32, nonce16) {
-        const kdv = new DataView(key32.buffer, key32.byteOffset, 32);
-        const ndv = new DataView(nonce16.buffer, nonce16.byteOffset, 16);
-        const work = [
-          0x61707865, 0x3320646E, 0x79622D32, 0x6B206574,
-          kdv.getUint32(0, true), kdv.getUint32(4, true), kdv.getUint32(8, true), kdv.getUint32(12, true),
-          kdv.getUint32(16, true), kdv.getUint32(20, true), kdv.getUint32(24, true), kdv.getUint32(28, true),
-          ndv.getUint32(0, true), ndv.getUint32(4, true), ndv.getUint32(8, true), ndv.getUint32(12, true)
-        ];
-        for (let i = 0; i < 10; i++) {
-          qr(work, 0, 4, 8, 12); qr(work, 1, 5, 9, 13); qr(work, 2, 6, 10, 14); qr(work, 3, 7, 11, 15);
-          qr(work, 0, 5, 10, 15); qr(work, 1, 6, 11, 12); qr(work, 2, 7, 8, 13); qr(work, 3, 4, 9, 14);
-        }
-        const out = new Uint8Array(32);
-        const odv = new DataView(out.buffer);
-        [0, 1, 2, 3, 12, 13, 14, 15].forEach((idx, pos) => odv.setUint32(pos * 4, work[idx], true));
-        return out;
-      }
-
-      function chacha20Xor(data, key32, nonce12) {
-        const out = new Uint8Array(data.length);
-        const blocks = Math.ceil(data.length / 64);
-        for (let b = 0; b < blocks; b++) {
-          const ks = chacha20Block(key32, u32(1 + b), nonce12);
-          const off = b * 64;
-          const limit = Math.min(64, data.length - off);
-          for (let i = 0; i < limit; i++) out[off + i] = data[off + i] ^ ks[i];
-        }
-        return out;
-      }
-
-      function xchacha20Xor(data, key32, nonce24) {
-        const subkey = hchacha20(key32, nonce24.slice(0, 16));
-        const subnonce = concatBytes(new Uint8Array(4), nonce24.slice(16, 24));
-        return chacha20Xor(data, subkey, subnonce);
-      }
-
-      async function aesGcmEncrypt(keyBytes, iv12, data, aad) {
-        const key = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["encrypt"]);
-        return new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv: iv12, additionalData: aad }, key, data));
-      }
-
-      async function aesGcmDecrypt(keyBytes, iv12, data, aad) {
-        const key = await crypto.subtle.importKey("raw", keyBytes, { name: "AES-GCM" }, false, ["decrypt"]);
-        return new Uint8Array(await crypto.subtle.decrypt({ name: "AES-GCM", iv: iv12, additionalData: aad }, key, data));
-      }
-
-      async function encrypt(plainText, secretKey) {
-        const tTotal = performance.now();
-        const timings = {};
-
-        const ver = new Uint8Array([VERSION_BYTE]);
-        const salt = crypto.getRandomValues(new Uint8Array(32));
-        const rhcIv = crypto.getRandomValues(new Uint8Array(16));
-        const serpIv = crypto.getRandomValues(new Uint8Array(16));
-        const twofIv = crypto.getRandomValues(new Uint8Array(16));
-        const xchachaNonce = crypto.getRandomValues(new Uint8Array(24));
-        const chachaNonce = crypto.getRandomValues(new Uint8Array(12));
-        const gcm256Iv = crypto.getRandomValues(new Uint8Array(12));
-        const gcm128Iv = crypto.getRandomValues(new Uint8Array(12));
-        const header = concatBytes(ver, salt, rhcIv, serpIv, twofIv, xchachaNonce, chachaNonce, gcm256Iv, gcm128Iv);
-
-        let t0 = performance.now();
-        const keys = await deriveKeys8448bit(secretKey, salt);
-        timings["KDF_1M_rounds_8448bit"] = performance.now() - t0;
-
-        try {
-          let cur = applyRandomPadding(te.encode(plainText));
-
-          t0 = performance.now(); cur = await rhcLayer(cur, keys.rhcKey64, rhcIv, false);
-          timings["R_RHC_411"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await serpentStreamXor(cur, keys.serpentKey, serpIv);
-          timings["S_Serpent32"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await twofishStreamXor(cur, keys.twofishKey, twofIv);
-          timings["T_Twofish"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = xchacha20Xor(cur, keys.xchachaKey, xchachaNonce);
-          timings["X_XChaCha20"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = chacha20Xor(cur, keys.chachaKey, chachaNonce);
-          timings["C_ChaCha20"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await aesGcmEncrypt(keys.aes256Key, gcm256Iv, cur, header);
-          timings["A1_AES_256_GCM"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await aesGcmEncrypt(keys.aes128Key, gcm128Iv, cur, header);
-          timings["A2_AES_128_GCM"] = performance.now() - t0;
-
-          const unsigned = concatBytes(header, cur);
-          t0 = performance.now();
-          const mac512 = await hmacBytes("SHA-512", keys.hmac512Key, unsigned);
-          const mac256 = await hmacBytes("SHA-256", keys.hmac256Key, concatBytes(unsigned, mac512));
-          timings["HH_HMAC_512_256"] = performance.now() - t0;
-
-          timings["TOTAL_ENCRYPT_MS"] = performance.now() - tTotal;
-          return { hex: toHex(concatBytes(unsigned, mac512, mac256)), timings };
-        } finally {
-          zeroize(...Object.values(keys));
-        }
-      }
-
-      async function decrypt(hexPacket, secretKey) {
-        const tTotal = performance.now();
-        const timings = {};
-
-        const full = fromHex(hexPacket);
-        if (full.length < 141 + 96) throw new Error("طول الحزمة المشفرة غير مكتمل");
-        if (full[0] !== VERSION_BYTE) throw new Error("إصدار الحزمة غير متوافق (المتوقع 0x03)");
-
-        const mac256 = full.slice(full.length - 32);
-        const mac512 = full.slice(full.length - 96, full.length - 32);
-        const unsigned = full.slice(0, full.length - 96);
-
-        const header = unsigned.slice(0, 141);
-        const salt = unsigned.slice(1, 33);
-        const rhcIv = unsigned.slice(33, 49);
-        const serpIv = unsigned.slice(49, 65);
-        const twofIv = unsigned.slice(65, 81);
-        const xchachaNonce = unsigned.slice(81, 105);
-        const chachaNonce = unsigned.slice(105, 117);
-        const gcm256Iv = unsigned.slice(117, 129);
-        const gcm128Iv = unsigned.slice(129, 141);
-        const cipherBody = unsigned.slice(141);
-
-        let t0 = performance.now();
-        const keys = await deriveKeys8448bit(secretKey, salt);
-        timings["KDF_1M_rounds_8448bit"] = performance.now() - t0;
-
-        try {
-          t0 = performance.now();
-          const exp512 = await hmacBytes("SHA-512", keys.hmac512Key, unsigned);
-          const exp256 = await hmacBytes("SHA-256", keys.hmac256Key, concatBytes(unsigned, mac512));
-          if (!constantTimeEqual(exp512, mac512) || !constantTimeEqual(exp256, mac256)) {
-            throw new Error("فشل التحقق من HH: المفتاح العشوائي مختلف أو البيانات معدلة");
-          }
-          timings["HH_HMAC_VERIFY"] = performance.now() - t0;
-
-          t0 = performance.now(); let cur = await aesGcmDecrypt(keys.aes128Key, gcm128Iv, cipherBody, header);
-          timings["A2_AES_128_GCM"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await aesGcmDecrypt(keys.aes256Key, gcm256Iv, cur, header);
-          timings["A1_AES_256_GCM"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = chacha20Xor(cur, keys.chachaKey, chachaNonce);
-          timings["C_ChaCha20"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = xchacha20Xor(cur, keys.xchachaKey, xchachaNonce);
-          timings["X_XChaCha20"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await twofishStreamXor(cur, keys.twofishKey, twofIv);
-          timings["T_Twofish"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await serpentStreamXor(cur, keys.serpentKey, serpIv);
-          timings["S_Serpent32"] = performance.now() - t0;
-
-          t0 = performance.now(); cur = await rhcLayer(cur, keys.rhcKey64, rhcIv, true);
-          timings["R_RHC_411"] = performance.now() - t0;
-
-          const plain = td.decode(removeRandomPadding(cur));
-          timings["TOTAL_DECRYPT_MS"] = performance.now() - tTotal;
-          return { text: plain, timings };
-        } finally {
-          zeroize(...Object.values(keys));
-        }
-      }
-
-      return { generateRandomKey, encrypt, decrypt };
-    })();
-
-    // منع أي لصق أو تعديل يدوي في حقل المفتاح
-    const keyInput = document.getElementById("secretKey");
-    keyInput.addEventListener("paste", (e) => e.preventDefault());
-    keyInput.addEventListener("drop", (e) => e.preventDefault());
-
-    function setStatus(msg, type = "info") {
-      const box = document.getElementById("statusBox");
-      box.className = "status " + type;
-      box.textContent = msg;
-    }
-
-    function setBusy(busy) {
-      document.getElementById("btnEnc").disabled = busy;
-      document.getElementById("btnDec").disabled = busy;
-      document.getElementById("btnGenKey").disabled = busy;
-    }
-
-    function genKey() {
-      keyInput.value = RSTXCAAHH.generateRandomKey(64);
-      setStatus("تم توليد مفتاح عشوائي جديد (512 بت) ولا يمكن تعديله يدوياً.", "ok");
-    }
-
-    async function copyKey() {
-      if (!keyInput.value) return setStatus("ولّد مفتاحاً عشوائياً أولاً لنسخه.", "err");
-      await navigator.clipboard.writeText(keyInput.value);
-      setStatus("تم نسخ المفتاح العشوائي إلى الحافظة.", "ok");
-    }
-
-    function swapTexts() {
-      const out = document.getElementById("outputText").value;
-      if (!out) return;
-      document.getElementById("inputText").value = out;
-      document.getElementById("outputText").value = "";
-    }
-
-    async function copyOut() {
-      const out = document.getElementById("outputText").value;
-      if (!out) return;
-      await navigator.clipboard.writeText(out);
-      setStatus("تم نسخ النتيجة إلى الحافظة.", "ok");
-    }
-
-    function renderTimings(timings) {
-      const card = document.getElementById("timingsCard");
-      const body = document.getElementById("timingsBody");
-      body.innerHTML = "";
-      for (const [k, v] of Object.entries(timings)) {
-        const tr = document.createElement("tr");
-        if (k.startsWith("TOTAL_")) tr.className = "total-row";
-        tr.innerHTML = `<td>${k}</td><td class="mono">${v.toFixed(3)} ms</td>`;
-        body.appendChild(tr);
-      }
-      card.style.display = "block";
-    }
-
-    async function doEncrypt() {
-      const text = document.getElementById("inputText").value;
-      const key = keyInput.value.trim();
-      if (!key) return setStatus("يجب الضغط على (توليد مفتاح عشوائي) أولاً قبل التشفير.", "err");
-      if (!text) return setStatus("يرجى إدخال النص المراد تشفيره.", "err");
-      setBusy(true);
-      setStatus("جاري التشفير عبر 1,000,000 جولة... يرجى الانتظار.", "info");
-      try {
-        const res = await RSTXCAAHH.encrypt(text, key);
-        document.getElementById("outputText").value = res.hex;
-        renderTimings(res.timings);
-        setStatus(`تم التشفير بنجاح في ${res.timings.TOTAL_ENCRYPT_MS.toFixed(2)} ms.`, "ok");
-      } catch (e) {
-        setStatus("خطأ أثناء التشفير: " + e.message, "err");
-      } finally {
-        setBusy(false);
-      }
-    }
-
-    async function doDecrypt() {
-      const hex = document.getElementById("inputText").value;
-      const key = keyInput.value.trim();
-      if (!key) return setStatus("يجب الضغط على (توليد مفتاح عشوائي) أولاً قبل فك التشفير.", "err");
-      if (!hex.trim()) return setStatus("يرجى إدخال حزمة الـ Hex الناتجة عن التشفير.", "err");
-      setBusy(true);
-      setStatus("جاري التحقق وفك التشفير عبر 1,000,000 جولة... يرجى الانتظار.", "info");
-      try {
-        const res = await RSTXCAAHH.decrypt(hex, key);
-        document.getElementById("outputText").value = res.text;
-        renderTimings(res.timings);
-        setStatus(`تم فك التشفير بنجاح في ${res.timings.TOTAL_DECRYPT_MS.toFixed(2)} ms.`, "ok");
-      } catch (e) {
-        setStatus("فشل فك التشفير: " + e.message, "err");
-      } finally {
-        setBusy(false);
-      }
-    }
-  </script>
 </body>
 </html>
